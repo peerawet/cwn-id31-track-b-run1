@@ -533,13 +533,14 @@ def cmd_train(a) -> dict:
     from peft import LoraConfig, get_peft_model
     from transformers import get_cosine_schedule_with_warmup
 
-    if not torch.cuda.is_available():
+    cpu_rehearsal = os.environ.get("ALLOW_CPU") == "1"   # CPU rehearsal of the pipeline only, never for results
+    if not torch.cuda.is_available() and not cpu_rehearsal:
         sys.exit("needs a CUDA GPU (training runs on GPU 0 only)")
     data, out = Path(a.data).resolve(), Path(a.out).resolve()
     out.mkdir(parents=True, exist_ok=True)
     wdir = out / "weights"
     (wdir / "epochs").mkdir(parents=True, exist_ok=True)
-    dev = "cuda:0"
+    dev = "cuda:0" if torch.cuda.is_available() else "cpu"
     seed_all(SEED)
 
     train_rows = load_split(data, "train", a.limit_train)
@@ -583,7 +584,7 @@ def cmd_train(a) -> dict:
         return time.time() - t0
 
     def gpu_mb() -> float:
-        return round(torch.cuda.memory_reserved(0) / 1048576, 1)
+        return round(torch.cuda.memory_reserved(0) / 1048576, 1) if torch.cuda.is_available() else 0.0
 
     def run_validation(epoch: int, partial: bool) -> None:
         nonlocal val_cost
@@ -675,7 +676,7 @@ def cmd_train(a) -> dict:
            "dataset": DATASET, "n_train": len(train_rows), "n_val": len(val_rows),
            "smoke": bool(a.smoke), "time_limit_s": a.time_limit, "stopped_by_time": stopped_by_time,
            "train_start_utc": ts_start, "train_end_utc": now_utc(),
-           "trainable_params": n_trainable, "total_params": n_total, "gpu": torch.cuda.get_device_name(0)}
+           "trainable_params": n_trainable, "total_params": n_total, "gpu": torch.cuda.get_device_name(0) if torch.cuda.is_available() else "cpu"}
     (out / "train-config.json").write_text(json.dumps(cfg, indent=1, ensure_ascii=False))
     card = {"tag": TAG, "base_model": BASE_MODEL, "train_seconds": round(t_train_end - t0, 1),
             "best_epoch": best["epoch"],

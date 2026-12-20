@@ -14,9 +14,8 @@ export const DEFAULT_IMAGE_SIZE = 1280;
 export const PRIMARY_FIELD = "gross";
 
 export const DEFAULT_SYSTEM_PROMPT =
-  "You read one invoice image and reply with exactly one JSON object and nothing else, keys in this order: " +
-  '{"invoice_no": "...", "invoice_date": "...", "seller": "...", "client": "...", "net": "...", "vat": "...", "gross": "..."}. ' +
-  "Copy amounts exactly as printed on the invoice. Use null for any field you cannot read.";
+  // same text as ai/train/prompt.md (train · eval · serving must use one prompt)
+  "You read one scanned invoice image. Reply with exactly one JSON object and nothing else, with the keys in this order: invoice_no, invoice_date, seller, client, net, vat, gross. Copy each value exactly as printed on the invoice. net, vat and gross are the total net worth, total VAT and total gross worth from the summary table; keep the amount text as printed (for example \"$ 8 825,67\"). Use null for any field you cannot read.";
 
 /** answer ที่เก็บในฐานข้อมูล: 7 ช่อง (ยอดเป็นเซนต์) + conf_pct */
 export interface AiAnswer extends Answer {

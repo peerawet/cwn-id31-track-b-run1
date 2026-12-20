@@ -147,7 +147,7 @@ def build_body(a, item, cache={}, lock=threading.Lock()):
     uri = "data:image/jpeg;base64," + base64.b64encode(data).decode()
     msgs = []
     if a.system_prompt:
-        msgs.append({"role": "system", "content": open(a.system_prompt).read()})
+        msgs.append({"role": "system", "content": open(a.system_prompt, encoding="utf-8").read().strip()})
     msgs.append({"role": "user", "content": [{"type": "image_url", "image_url": {"url": uri}},
                                              {"type": "text", "text": a.user_text}]})
     body = json.dumps({"model": a.model, "messages": msgs, "stream": True, "temperature": 0,
