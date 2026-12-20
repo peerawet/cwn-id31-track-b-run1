@@ -229,7 +229,7 @@ def read_ids_manifest(path):
 def read_split(path, truth_path=None):
     """-> (ids, truth{id}). `validation` entries: id string, or object {id, [ground_truth|truth]}."""
     d = json.load(open(path, encoding="utf-8"))
-    ent = d["validation"] if isinstance(d, dict) else d
+    ent = (d.get("validation") or d.get("val")) if isinstance(d, dict) else d   # train.py prepare writes "val"
     ids, truth = [], {}
     for e in ent:
         i = e if isinstance(e, str) else str(e["id"])
@@ -243,7 +243,16 @@ def read_split(path, truth_path=None):
         for line in open(truth_path, encoding="utf-8"):
             if line.strip():
                 o = json.loads(line)
-                truth[str(o["id"])] = o["truth"] if "truth" in o else truth_from_ground_truth(o.get("ground_truth", o))
+                if "truth" in o:
+                    truth[str(o["id"])] = o["truth"]
+                elif "target" in o:                     # data/val.jsonl written by train.py prepare
+                    tg = o["target"]
+                    t = {f: clean_text(tg.get(f)) for f in FIELDS_TEXT}
+                    t.update(net_c=parse_money_cents(tg.get("net")), vat_c=parse_money_cents(tg.get("vat")),
+                             gross_c=parse_money_cents(tg.get("gross")), conf_pct=100)
+                    truth[str(o["id"])] = t
+                else:
+                    truth[str(o["id"])] = truth_from_ground_truth(o.get("ground_truth", o))
     missing = [i for i in ids if i not in truth]
     if missing:
         sys.exit(f"no truth for {len(missing)} validation ids (e.g. {missing[0]}); give ground_truth in split.json or --truth")
@@ -358,7 +367,12 @@ def cmd_val(a):
     order = make_order(a.nonce, ids)
     cfg = build_cfg(a)
     out = a.out or "results/train/val_predictions.jsonl"
-    recs = run_round(cfg, order, out, truth)
+    keep = [r for r in load_preds(out) if r.get("model") != a.model] if os.path.exists(out) else []
+    recs = run_round(cfg, order, out + f".{a.model}.part", truth)
+    with open(out, "w", encoding="utf-8") as f:          # baseline + trained rows share one file
+        for r in keep + recs:
+            f.write(json.dumps(r, ensure_ascii=False) + "\n")
+    os.remove(out + f".{a.model}.part")
     m = metrics(recs)
     print(json.dumps({"model": a.model, **m}))
     if a.json:
@@ -381,9 +395,9 @@ def _check(pred, manifest=None, tag=None, model=None):
         if miss:
             bad.append(f"line {n}: missing {sorted(miss)}")
             continue
-        if r["id"] in seen:
+        if (r["model"], r["id"]) in seen:
             bad.append(f"line {n}: duplicate id {r['id']}")
-        seen.add(r["id"])
+        seen.add((r["model"], r["id"]))
         if r["model"] not in ("baseline", "trained") or (model and r["model"] != model):
             bad.append(f"line {n}: bad model {r['model']!r}")
         if tag and r["tag"] != tag:
@@ -408,8 +422,8 @@ def _check(pred, manifest=None, tag=None, model=None):
                 bad.append(f"line {n}: no logprobs")
     if manifest:
         ids = set(read_ids_manifest(manifest))
-        if seen != ids:
-            bad.append(f"ids differ from manifest: missing {len(ids - seen)}, extra {len(seen - ids)}")
+        if {i for _, i in seen} != ids:
+            bad.append(f"ids differ from manifest: missing {len(ids - {i for _, i in seen})}, extra {len({i for _, i in seen} - ids)}")
     for b in bad[:30]:
         print("FAIL", b)
     print(f"check {pred}: {len(recs)} lines, {'OK' if not bad else str(len(bad)) + ' problem(s)'}")

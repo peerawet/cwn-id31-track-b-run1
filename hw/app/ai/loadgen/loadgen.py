@@ -148,8 +148,10 @@ def build_body(a, item, cache={}, lock=threading.Lock()):
     msgs = []
     if a.system_prompt:
         msgs.append({"role": "system", "content": open(a.system_prompt, encoding="utf-8").read().strip()})
-    msgs.append({"role": "user", "content": [{"type": "image_url", "image_url": {"url": uri}},
-                                             {"type": "text", "text": a.user_text}]})
+    user = [{"type": "image_url", "image_url": {"url": uri}}]
+    if a.user_text:                              # default "": same messages as train / eval / web (system + image)
+        user.append({"type": "text", "text": a.user_text})
+    msgs.append({"role": "user", "content": user})
     body = json.dumps({"model": a.model, "messages": msgs, "stream": True, "temperature": 0,
                        "max_tokens": a.max_tokens, "stream_options": {"include_usage": True}}).encode()
     with lock:
@@ -306,7 +308,7 @@ def main(argv=None):
         s.add_argument("--nonce", default=os.environ.get("NONCE", ""))
         s.add_argument("--model", default="trained")
         s.add_argument("--system-prompt", default=os.environ.get("SYSTEM_PROMPT"))
-        s.add_argument("--user-text", default="Extract the invoice fields.")
+        s.add_argument("--user-text", default="")
         s.add_argument("--image-size", type=int, default=int(os.environ.get("IMAGE_SIZE", "1280")))
         s.add_argument("--max-tokens", type=int, default=256)
     r = sub.add_parser("run"); net(r)

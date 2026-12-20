@@ -130,7 +130,7 @@ start_replica() { # gpu port seqs
     --enable-lora --max-lora-rank "$MAX_LORA_RANK" --lora-modules "trained=$ADAPTER_DIR" \
     --max-model-len "$MAX_MODEL_LEN" --max-num-seqs "$3" \
     --gpu-memory-utilization "$GPU_UTIL" --host 127.0.0.1 --port "$2" \
-    > "$LOGDIR/replica_$2.log" 2>&1 < /dev/null &
+    > "$RUNTIME/replica_$2.log" 2>&1 < /dev/null &   # replica logs stay out of results/
   echo $! > "$RUNTIME/replica_$2.pid"
   log "replica gpu=$1 port=$2 max-num-seqs=$3 pid=$!"
 }
@@ -145,7 +145,7 @@ wait_ready() { # ports...
     [ "$ok" = "$#" ] && { log "READY $ok/$#"; return 0; }
     for p in "$@"; do
       pid=$(cat "$RUNTIME/replica_$p.pid" 2>/dev/null)
-      kill -0 "$pid" 2>/dev/null || { log "FAILED: replica $p died"; tail -15 "$LOGDIR/replica_$p.log"; return 1; }
+      kill -0 "$pid" 2>/dev/null || { log "FAILED: replica $p died"; tail -15 "$RUNTIME/replica_$p.log"; return 1; }
     done
     sleep 5
   done
