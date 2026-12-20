@@ -1,0 +1,207 @@
+ Image invoiceflow-mock-ai-0 Building 
+ Image invoiceflow-mock-ai-1 Building 
+ Image invoiceflow-web Building 
+#1 [internal] load local bake definitions
+#1 reading from stdin 1.68kB done
+#1 DONE 0.0s
+
+#2 [mock-ai-1 internal] load build definition from Dockerfile
+#2 transferring dockerfile: 171B done
+#2 DONE 0.0s
+
+#3 [web internal] load build definition from Dockerfile
+#3 transferring dockerfile: 1.77kB done
+#3 DONE 0.0s
+
+#4 [mock-ai-0 internal] load metadata for docker.io/library/python:3.12-alpine
+#4 DONE 0.0s
+
+#5 [web internal] load metadata for docker.io/library/node:22-alpine
+#5 DONE 0.0s
+
+#6 [mock-ai-1 internal] load .dockerignore
+#6 transferring context:
+#6 transferring context: 2B done
+#6 DONE 0.0s
+
+#7 [web internal] load .dockerignore
+#7 transferring context: 93B done
+#7 DONE 0.0s
+
+#8 [mock-ai-0 internal] load build context
+#8 transferring context: 31B done
+#8 DONE 0.0s
+
+#9 [mock-ai-1 1/3] FROM docker.io/library/python:3.12-alpine@sha256:3ed2b2d6f92e4b4fce1ae0ea0e6759f05799626387ec288962e947565ab7d3dc
+#9 resolve docker.io/library/python:3.12-alpine@sha256:3ed2b2d6f92e4b4fce1ae0ea0e6759f05799626387ec288962e947565ab7d3dc 0.0s done
+#9 DONE 0.0s
+
+#10 [mock-ai-1 2/3] WORKDIR /app
+#10 CACHED
+
+#11 [web deps 1/4] FROM docker.io/library/node:22-alpine@sha256:83d923b3c7447fd998cbada9d918d67f64efc7375a104f4ce681f0e8cd496400
+#11 resolve docker.io/library/node:22-alpine@sha256:83d923b3c7447fd998cbada9d918d67f64efc7375a104f4ce681f0e8cd496400 0.0s done
+#11 DONE 0.0s
+
+#12 [web deps 2/4] WORKDIR /app
+#12 CACHED
+
+#13 [web internal] load build context
+#13 transferring context: 2.60kB done
+#13 DONE 0.0s
+
+#14 [mock-ai-0 3/3] COPY server.py .
+#14 DONE 0.0s
+
+#15 [web deps 3/4] COPY package.json package-lock.json* ./
+#15 DONE 0.0s
+
+#16 [mock-ai-1] exporting to image
+#16 exporting layers
+#16 exporting layers 0.1s done
+#16 exporting manifest sha256:cc0ca13508c59eb327d4c81cb82e99bbda6f2dd89ea77aa91148aa1a2d5c9012 0.0s done
+#16 exporting config sha256:a4cb6a35e715fa4e4da87c4a95f64813c0f5c23be7b0803dca858cef390c6ad9
+#16 exporting config sha256:a4cb6a35e715fa4e4da87c4a95f64813c0f5c23be7b0803dca858cef390c6ad9 0.0s done
+#16 exporting attestation manifest sha256:27bf0b477adbc6bf44281187cfda99d430d94e37401cd14f6f122d8475edb5df 0.0s done
+#16 exporting manifest list sha256:c79624b664aa5ac37a9ae01191c8076f1473032dce6a7e5ec789279d1bf04be5 0.0s done
+#16 naming to docker.io/library/invoiceflow-mock-ai-1:latest done
+#16 unpacking to docker.io/library/invoiceflow-mock-ai-1:latest
+#16 unpacking to docker.io/library/invoiceflow-mock-ai-1:latest 0.0s done
+#16 DONE 0.3s
+
+#17 [mock-ai-0] exporting to image
+#17 exporting layers 0.1s done
+#17 exporting manifest sha256:058aabda48057d578d1cd8621e227753a71078ab7373c750d40a907d81c77ff7 0.0s done
+#17 exporting config sha256:caa3febce6e6295b736e43175b55c1d8a5106c3e2b60b5bed666e933642f5289 0.0s done
+#17 exporting attestation manifest sha256:f2dbf16b29fd0c2ea49d8a8ff020c299d1e594c3ccec912ed28770af94594db5 0.0s done
+#17 exporting manifest list sha256:98d20d0774b3efe2faf4106ec09f4340cf4527e99ae2578dc49ebafde9e6f65e 0.0s done
+#17 naming to docker.io/library/invoiceflow-mock-ai-0:latest done
+#17 unpacking to docker.io/library/invoiceflow-mock-ai-0:latest 0.0s done
+#17 DONE 0.3s
+
+#18 [web deps 4/4] RUN if [ -f package-lock.json ]; then npm ci; else npm install; fi
+#18 ...
+
+#19 [mock-ai-0] resolving provenance for metadata file
+#19 DONE 0.0s
+
+#20 [mock-ai-1] resolving provenance for metadata file
+#20 DONE 0.0s
+
+#18 [web deps 4/4] RUN if [ -f package-lock.json ]; then npm ci; else npm install; fi
+#18 14.37 
+#18 14.37 added 55 packages, and audited 56 packages in 14s
+#18 14.37 
+#18 14.37 9 packages are looking for funding
+#18 14.37   run `npm fund` for details
+#18 14.40 
+#18 14.40 3 vulnerabilities (1 moderate, 2 high)
+#18 14.40 
+#18 14.40 To address all issues (including breaking changes), run:
+#18 14.40   npm audit fix --force
+#18 14.40 
+#18 14.40 Run `npm audit` for details.
+#18 14.40 npm notice
+#18 14.40 npm notice New major version of npm available! 10.9.9 -> 12.2.3
+#18 14.40 npm notice Changelog: https://github.com/npm/cli/releases/tag/v12.2.3
+#18 14.40 npm notice To update run: npm install -g npm@12.2.3
+#18 14.40 npm notice
+#18 DONE 14.9s
+
+#21 [web build 3/5] COPY --from=deps /app/node_modules ./node_modules
+#21 DONE 2.0s
+
+#22 [web build 4/5] COPY . .
+#22 DONE 0.1s
+
+#23 [web build 5/5] RUN npm run build
+#23 0.524 
+#23 0.524 > invoiceflow-web@0.1.0 build
+#23 0.524 > next build
+#23 0.524 
+#23 1.061    ▲ Next.js 15.5.31
+#23 1.061 
+#23 1.091    Creating an optimized production build ...
+#23 8.055  ✓ Compiled successfully in 4.9s
+#23 8.057    Linting and checking validity of types ...
+#23 10.56    Collecting page data ...
+#23 12.17    Generating static pages (0/2) ...
+#23 12.57  ✓ Generating static pages (2/2)
+#23 13.43    Finalizing page optimization ...
+#23 13.43    Collecting build traces ...
+#23 29.94 
+#23 29.94 Route (app)                                 Size  First Load JS
+#23 29.94 ┌ ƒ /                                      169 B         103 kB
+#23 29.94 ├ ƒ /_not-found                            991 B         104 kB
+#23 29.94 ├ ƒ /api/auth/login                        169 B         103 kB
+#23 29.94 ├ ƒ /api/auth/logout                       169 B         103 kB
+#23 29.94 ├ ƒ /api/health                            169 B         103 kB
+#23 29.94 ├ ƒ /api/items/[id]/image                  169 B         103 kB
+#23 29.94 ├ ƒ /api/items/[id]/override               169 B         103 kB
+#23 29.94 ├ ƒ /api/items/[id]/resubmit               169 B         103 kB
+#23 29.94 ├ ƒ /api/report                            169 B         103 kB
+#23 29.94 ├ ƒ /api/results                           169 B         103 kB
+#23 29.94 ├ ƒ /api/submit                            169 B         103 kB
+#23 29.94 ├ ƒ /api/telemetry                         169 B         103 kB
+#23 29.94 ├ ƒ /api/test/dispatcher                   169 B         103 kB
+#23 29.94 ├ ƒ /api/test/reset                        169 B         103 kB
+#23 29.94 ├ ƒ /login                                 169 B         103 kB
+#23 29.94 ├ ƒ /report                                169 B         103 kB
+#23 29.94 ├ ƒ /results                               169 B         103 kB
+#23 29.94 ├ ƒ /results/[id]                          169 B         103 kB
+#23 29.94 ├ ƒ /submit                                169 B         103 kB
+#23 29.94 └ ƒ /telemetry                             169 B         103 kB
+#23 29.94 + First Load JS shared by all             103 kB
+#23 29.94   ├ chunks/255-7494a9ede854e6b1.js       46.6 kB
+#23 29.94   ├ chunks/4bd1b696-c023c6e3521b1417.js  54.2 kB
+#23 29.94   └ other shared chunks (total)          1.88 kB
+#23 29.94 
+#23 29.94 
+#23 29.94 ƒ  (Dynamic)  server-rendered on demand
+#23 29.94 
+#23 30.00 npm notice
+#23 30.00 npm notice New major version of npm available! 10.9.9 -> 12.2.3
+#23 30.00 npm notice Changelog: https://github.com/npm/cli/releases/tag/v12.2.3
+#23 30.00 npm notice To update run: npm install -g npm@12.2.3
+#23 30.00 npm notice
+#23 DONE 30.1s
+
+#24 [web run 3/9] COPY --from=build /app/.next/standalone ./
+#24 DONE 0.5s
+
+#25 [web run 4/9] COPY --from=build /app/.next/static ./.next/static
+#25 DONE 0.1s
+
+#26 [web run 5/9] COPY --from=build /app/public ./public
+#26 DONE 0.0s
+
+#27 [web run 6/9] COPY --from=build /app/db/schema.sql ./db/schema.sql
+#27 DONE 0.0s
+
+#28 [web run 7/9] COPY --from=deps /app/node_modules /tmp/nm
+#28 DONE 2.0s
+
+#29 [web run 8/9] RUN set -e; cd /tmp/nm; mkdir -p /app/node_modules/@img;     for p in sharp color color-convert color-name color-string detect-libc is-arrayish semver simple-swizzle; do       if [ -d "$p" ]; then rm -rf "/app/node_modules/$p"; cp -r "$p" /app/node_modules/; fi; done;     for p in @img/sharp-*; do if [ -d "$p" ]; then cp -r "$p" /app/node_modules/@img/; fi; done;     cd /app; rm -rf /tmp/nm; node -e "require('sharp')" && echo "sharp ok"
+#29 1.475 sharp ok
+#29 DONE 1.5s
+
+#30 [web run 9/9] RUN mkdir -p /data/uploads
+#30 DONE 0.3s
+
+#31 [web] exporting to image
+#31 exporting layers
+#31 exporting layers 8.3s done
+#31 exporting manifest sha256:f344696b1b49d706ecc7424dc5043bf4344e0c666517d8016df682e8c45e3e6a 0.0s done
+#31 exporting config sha256:bcebd61d11e5f3421c88839650a8304b604954fb31ce06340372c343d4c6fb39 0.0s done
+#31 exporting attestation manifest sha256:fde0317b7276cc0f1b5460e7b717c5abb7e56062bedaee16c9f30a4d97b1a837 0.0s done
+#31 exporting manifest list sha256:99df5438fe6d4436276842ea56100c971d135c821b0d590eef578813b47d0289 0.0s done
+#31 naming to docker.io/library/invoiceflow-web:latest done
+#31 unpacking to docker.io/library/invoiceflow-web:latest
+#31 unpacking to docker.io/library/invoiceflow-web:latest 3.2s done
+#31 DONE 11.6s
+
+#32 [web] resolving provenance for metadata file
+#32 DONE 0.0s
+ Image invoiceflow-mock-ai-0 Built 
+ Image invoiceflow-mock-ai-1 Built 
+ Image invoiceflow-web Built 

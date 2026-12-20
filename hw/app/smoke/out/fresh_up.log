@@ -1,0 +1,159 @@
+ Image invoiceflow-mock-ai-0 Building 
+ Image invoiceflow-mock-ai-1 Building 
+ Image invoiceflow-web Building 
+#1 [internal] load local bake definitions
+#1 reading from stdin 1.60kB done
+#1 DONE 0.0s
+
+#2 [mock-ai-0 internal] load build definition from Dockerfile
+#2 transferring dockerfile: 171B done
+#2 DONE 0.0s
+
+#3 [web internal] load build definition from Dockerfile
+#3 transferring dockerfile: 1.77kB done
+#3 DONE 0.0s
+
+#4 [mock-ai-0 internal] load metadata for docker.io/library/python:3.12-alpine
+#4 DONE 0.0s
+
+#5 [web internal] load metadata for docker.io/library/node:22-alpine
+#5 DONE 0.0s
+
+#6 [mock-ai-0 internal] load .dockerignore
+#6 transferring context: 2B done
+#6 DONE 0.0s
+
+#7 [web internal] load .dockerignore
+#7 transferring context: 93B done
+#7 DONE 0.0s
+
+#8 [mock-ai-0 internal] load build context
+#8 transferring context: 31B done
+#8 DONE 0.0s
+
+#9 [mock-ai-0 1/3] FROM docker.io/library/python:3.12-alpine@sha256:3ed2b2d6f92e4b4fce1ae0ea0e6759f05799626387ec288962e947565ab7d3dc
+#9 resolve docker.io/library/python:3.12-alpine@sha256:3ed2b2d6f92e4b4fce1ae0ea0e6759f05799626387ec288962e947565ab7d3dc 0.0s done
+#9 DONE 0.0s
+
+#10 [mock-ai-0 2/3] WORKDIR /app
+#10 CACHED
+
+#11 [mock-ai-0 3/3] COPY server.py .
+#11 CACHED
+
+#12 [web deps 1/4] FROM docker.io/library/node:22-alpine@sha256:83d923b3c7447fd998cbada9d918d67f64efc7375a104f4ce681f0e8cd496400
+#12 resolve docker.io/library/node:22-alpine@sha256:83d923b3c7447fd998cbada9d918d67f64efc7375a104f4ce681f0e8cd496400 0.0s done
+#12 DONE 0.0s
+
+#13 [web internal] load build context
+#13 transferring context: 2.60kB done
+#13 DONE 0.0s
+
+#14 [web run 3/9] COPY --from=build /app/.next/standalone ./
+#14 CACHED
+
+#15 [web run 6/9] COPY --from=build /app/db/schema.sql ./db/schema.sql
+#15 CACHED
+
+#16 [web deps 2/4] WORKDIR /app
+#16 CACHED
+
+#17 [web build 5/5] RUN npm run build
+#17 CACHED
+
+#18 [web deps 4/4] RUN if [ -f package-lock.json ]; then npm ci; else npm install; fi
+#18 CACHED
+
+#19 [web run 8/9] RUN set -e; cd /tmp/nm; mkdir -p /app/node_modules/@img;     for p in sharp color color-convert color-name color-string detect-libc is-arrayish semver simple-swizzle; do       if [ -d "$p" ]; then rm -rf "/app/node_modules/$p"; cp -r "$p" /app/node_modules/; fi; done;     for p in @img/sharp-*; do if [ -d "$p" ]; then cp -r "$p" /app/node_modules/@img/; fi; done;     cd /app; rm -rf /tmp/nm; node -e "require('sharp')" && echo "sharp ok"
+#19 CACHED
+
+#20 [web deps 3/4] COPY package.json package-lock.json* ./
+#20 CACHED
+
+#21 [web build 3/5] COPY --from=deps /app/node_modules ./node_modules
+#21 CACHED
+
+#22 [web run 4/9] COPY --from=build /app/.next/static ./.next/static
+#22 CACHED
+
+#23 [web run 7/9] COPY --from=deps /app/node_modules /tmp/nm
+#23 CACHED
+
+#24 [web run 5/9] COPY --from=build /app/public ./public
+#24 CACHED
+
+#25 [web build 4/5] COPY . .
+#25 CACHED
+
+#26 [web run 9/9] RUN mkdir -p /data/uploads
+#26 CACHED
+
+#27 [web] exporting to image
+#27 exporting layers done
+#27 exporting manifest sha256:f344696b1b49d706ecc7424dc5043bf4344e0c666517d8016df682e8c45e3e6a done
+#27 exporting config sha256:bcebd61d11e5f3421c88839650a8304b604954fb31ce06340372c343d4c6fb39 done
+#27 exporting attestation manifest sha256:db7a474f31801de47cbf89fe7bbb65a8e99270dc54f1718df838525092ae92b1 0.0s done
+#27 exporting manifest list sha256:21701ead3c73fa0ff5826b401c21dd55d65bcf3c8bdd6ef6de9e2383b59f5c25 0.0s done
+#27 naming to docker.io/library/invoiceflow-web:latest done
+#27 unpacking to docker.io/library/invoiceflow-web:latest done
+#27 DONE 0.1s
+
+#28 [mock-ai-1] exporting to image
+#28 exporting layers done
+#28 exporting manifest sha256:cc0ca13508c59eb327d4c81cb82e99bbda6f2dd89ea77aa91148aa1a2d5c9012 done
+#28 exporting config sha256:a4cb6a35e715fa4e4da87c4a95f64813c0f5c23be7b0803dca858cef390c6ad9 done
+#28 exporting attestation manifest sha256:58dc10f64c5ae49316a97c3c456766d4f61ba1848ac3eaa8f5f6e79931e2c464 0.0s done
+#28 exporting manifest list sha256:96657e9357fbe27c49ee9bbea8869cf6f51a10c4a0aec2d87c725ef0391a9eb6 0.0s done
+#28 naming to docker.io/library/invoiceflow-mock-ai-1:latest done
+#28 unpacking to docker.io/library/invoiceflow-mock-ai-1:latest 0.0s done
+#28 DONE 0.1s
+
+#29 [mock-ai-0] exporting to image
+#29 exporting layers done
+#29 exporting manifest sha256:058aabda48057d578d1cd8621e227753a71078ab7373c750d40a907d81c77ff7 done
+#29 exporting config sha256:caa3febce6e6295b736e43175b55c1d8a5106c3e2b60b5bed666e933642f5289 done
+#29 exporting attestation manifest sha256:44ff0d7dea29dee70a8cfec6071d3010dc70dd02947201d7d03c806a0b107e53 0.0s done
+#29 exporting manifest list sha256:2e3a4f6cbddf1b19452af8347f5cba222a5f1348e6d15569dba8af0d4c071f0e 0.0s done
+#29 naming to docker.io/library/invoiceflow-mock-ai-0:latest 0.0s done
+#29 unpacking to docker.io/library/invoiceflow-mock-ai-0:latest 0.0s done
+#29 DONE 0.2s
+
+#30 [mock-ai-1] resolving provenance for metadata file
+#30 DONE 0.0s
+
+#31 [mock-ai-0] resolving provenance for metadata file
+#31 DONE 0.0s
+
+#32 [web] resolving provenance for metadata file
+#32 DONE 0.0s
+ Image invoiceflow-mock-ai-1 Built 
+ Image invoiceflow-web Built 
+ Image invoiceflow-mock-ai-0 Built 
+ Volume invoiceflow_pgdata Creating 
+ Network invoiceflow_default Creating 
+ Volume invoiceflow_uploads Creating 
+ Volume invoiceflow_pgdata Created 
+ Volume invoiceflow_uploads Created 
+ Network invoiceflow_default Created 
+ Container invoiceflow-db-1 Creating 
+ Container invoiceflow-mock-ai-1-1 Creating 
+ Container invoiceflow-mock-ai-0-1 Creating 
+ Container invoiceflow-mock-ai-1-1 Created 
+ Container invoiceflow-mock-ai-0-1 Created 
+ Container invoiceflow-nginx-1 Creating 
+ Container invoiceflow-db-1 Created 
+ Container invoiceflow-nginx-1 Created 
+ Container invoiceflow-web-1 Creating 
+ Container invoiceflow-web-1 Created 
+ Container invoiceflow-db-1 Starting 
+ Container invoiceflow-mock-ai-0-1 Starting 
+ Container invoiceflow-mock-ai-1-1 Starting 
+ Container invoiceflow-db-1 Started 
+ Container invoiceflow-db-1 Waiting 
+ Container invoiceflow-mock-ai-0-1 Started 
+ Container invoiceflow-mock-ai-1-1 Started 
+ Container invoiceflow-nginx-1 Starting 
+ Container invoiceflow-nginx-1 Started 
+ Container invoiceflow-db-1 Healthy 
+ Container invoiceflow-web-1 Starting 
+ Container invoiceflow-web-1 Started 

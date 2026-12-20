@@ -1,0 +1,591 @@
+{
+ "run_id": "invoiceflow-20261221-034121",
+ "mode": "run",
+ "goal": "สร้างระบบ InvoiceFlow (แทร็ก B ข้อ 3 · ป้ายเครื่อง hw-31b-e0ucnl) โดยต่อยอดแกนเว็บของ BloodCount: เว็บพอร์ต 3430 พร้อมโหมดจำลอง และชุด AI สำหรับเทรน Qwen3-VL-2B LoRA เปิดบริการ vLLM บน 2 GPU วัดผล และเก็บหลักฐาน",
+ "created": "2026-12-21T03:41:21+07:00",
+ "done": true,
+ "options": {
+  "per_account": 3,
+  "max_total": 8,
+  "timeout": 900,
+  "threshold": 80,
+  "gate_timeout": 1800,
+  "worker_budget": {},
+  "simulate_limit": []
+ },
+ "nodes": {
+  "B01": {
+   "status": "ok",
+   "spec": "yolo",
+   "kind": null,
+   "type": "task",
+   "pinned": false,
+   "difficulty": 2,
+   "spec_node": {
+    "id": "B01",
+    "depends_on": [],
+    "difficulty": 2,
+    "cwd": "/workspace/plans/invoiceflow/app",
+    "timeout": 1800,
+    "prompt": "เป้าหมายรวมของโปรเจกต์: สร้างระบบ InvoiceFlow (แทร็ก B ข้อ 3 · ป้ายเครื่อง hw-31b-e0ucnl) โดยต่อยอดแกนเว็บของ BloodCount: เว็บพอร์ต 3430 พร้อมโหมดจำลอง และชุด AI สำหรับเทรน Qwen3-VL-2B LoRA เปิดบริการ vLLM บน 2 GPU วัดผล และเก็บหลักฐาน\nคุณรับผิดชอบบล็อก B01 (1 ใน 13 บล็อก): คัดแกนเว็บจาก BloodCount และปรับค่าตั้งต้น\nรายละเอียดงาน: อ่าน /workspace/ref/b/docs/DESIGN.md และ REQUIREMENTS.md ก่อน ยึด path ชื่อ service และ data-testid ตามเอกสารทุกตัว โจทย์เต็มอยู่ที่ /workspace/ref/05_Final_Homework/ (README.md และ problems/) ห้ามใส่ค่า key จริงในไฟล์ใด โค้ดตั้งต้นคือระบบ BloodCount ของผู้ส่งคนเดียวกันที่ /workspace/plans/bloodcount/app (อ่านอย่างเดียว) คัดลอก docker-compose.yml .env.example web/ และโครงอื่นมาที่ app/ แล้วปรับชื่อ ป้ายเครื่อง และคอลัมน์ answer ลบกติกาเดิมออก\nไฟล์ผลที่ต้องเขียน: /workspace/plans/invoiceflow/app/docker-compose.yml (โฟลเดอร์ทำงานร่วมของทีม = /workspace/plans/invoiceflow/app)\nเกณฑ์เสร็จ (ต้องตรวจได้): docker compose config ผ่าน · ไม่เหลือคำว่า bloodcount rbc wbc หรือป้าย hw-31a\nห้ามแก้หรือลบไฟล์ของบล็อกอื่น เขียนเฉพาะ docker-compose.yml\nห้ามทำงานนอกโฟลเดอร์ app/ ของแผนนี้\nเมื่อเสร็จ ตอบสั้น ๆ 1–2 บรรทัดว่าเขียนไฟล์อะไร (path) และผ่านเกณฑ์เสร็จหรือไม่",
+    "account": "yolo",
+    "type": "task",
+    "board": true
+   },
+   "depends_on": [],
+   "planned": "yolo2",
+   "started": "2026-12-21T03:41:24+07:00",
+   "account": "yolo2",
+   "model": "sonnet",
+   "effort": "medium",
+   "value": "เขียน `/workspace/plans/invoiceflow/app/docker-compose.yml` แล้ว ผ่านเกณฑ์เสร็จ: `docker compose config` ผ่าน และ grep ไม่พบคำว่า bloodcount, rbc, wbc หรือ hw-31a\nไฟล์คัดจาก BloodCount โดยเปลี่ยนชื่อโปรเจกต์/DB เป็น `invoiceflow` และป้ายเป็น `hw-31b-e0ucnl` ส่วน service ใช้ชื่อตามเอกสาร (`web`, `db`, `nginx`, `mock-ai-0`, `mock-ai-1`) และพอร์ต 3430 ผมไม่ได้ตรวจว่าโฟลเดอร์ `web/`, `mock-ai/`, `nginx/` ที่ compose อ้างถึงมีอยู่ ซึ่งเป็นงานของบล็อกอื่น",
+   "error": "",
+   "out": "/workspace/.agent-team/invoiceflow-20261221-034121/out/B01.md",
+   "ended": "2026-12-21T03:41:40+07:00",
+   "duration_s": 16.1,
+   "review": null
+  },
+  "B07": {
+   "status": "ok",
+   "spec": "any",
+   "kind": null,
+   "type": "debate",
+   "pinned": false,
+   "difficulty": 2,
+   "spec_node": {
+    "id": "B07",
+    "depends_on": [],
+    "difficulty": 2,
+    "cwd": "/workspace/plans/invoiceflow/app",
+    "timeout": 1800,
+    "prompt": "เป้าหมายรวมของโปรเจกต์: สร้างระบบ InvoiceFlow (แทร็ก B ข้อ 3 · ป้ายเครื่อง hw-31b-e0ucnl) โดยต่อยอดแกนเว็บของ BloodCount: เว็บพอร์ต 3430 พร้อมโหมดจำลอง และชุด AI สำหรับเทรน Qwen3-VL-2B LoRA เปิดบริการ vLLM บน 2 GPU วัดผล และเก็บหลักฐาน\nคุณรับผิดชอบบล็อก B07 (1 ใน 13 บล็อก): ตัดสินค่า LoRA: image_size rank และ epoch\nรายละเอียดงาน: อ่าน /workspace/ref/b/docs/DESIGN.md และ REQUIREMENTS.md ก่อน ยึด path ชื่อ service และ data-testid ตามเอกสารทุกตัว โจทย์เต็มอยู่ที่ /workspace/ref/05_Final_Homework/ (README.md และ problems/) ห้ามใส่ค่า key จริงในไฟล์ใด โค้ดตั้งต้นคือระบบ BloodCount ของผู้ส่งคนเดียวกันที่ /workspace/plans/bloodcount/app (อ่านอย่างเดียว) เลือก image_size lora_rank epochs batch_size learning_rate สำหรับ Qwen/Qwen3-VL-2B-Instruct กับ 425 ใบ ภาพต้นฉบับ 2481×3508 บน 2× RTX 4090 อ้างอิง /workspace/ref/03_week03/02_VastAi_Application/lab2_vlm\nผลของบล็อกนี้คือเนื้อหาของไฟล์ /workspace/plans/invoiceflow/app/ai/train/DECISION.md — ตอบเป็นเนื้อหาไฟล์ฉบับเต็มในคำตอบ ไม่ต้องเขียนไฟล์เอง (ระบบบันทึกคำตอบที่ถูกลงไฟล์นี้ให้)\nเกณฑ์เสร็จ (ต้องตรวจได้): เลือกค่าชุดเดียว พร้อมเหตุผลเรื่องเวลา ≤ 60 นาที ความชัดของตัวเลข และ SLO ttft 3,000 ms\nห้ามแก้หรือลบไฟล์ใด ๆ ใน app/\nตอบเนื้อหาไฟล์ฉบับเต็มเท่านั้น",
+    "type": "debate",
+    "accounts": [
+     "yolo",
+     "cyolo"
+    ],
+    "judge": "yolo",
+    "judge_difficulty": 2,
+    "account": "any",
+    "board": true
+   },
+   "depends_on": [],
+   "started": "2026-12-21T03:41:24+07:00",
+   "account": "yolo2",
+   "model": "sonnet",
+   "effort": "medium",
+   "judge": {
+    "account": "yolo2",
+    "verdict": {
+     "winner": "A",
+     "answer": "# DECISION · ค่า LoRA ของ InvoiceFlow (Qwen3-VL-2B-Instruct)\n\nบล็อก B07 · แทร็ก B ข้อ 3 · ป้ายเครื่อง hw-31b-e0ucnl\n\n## 1. ค่าที่เลือก (ชุดเดียว)\n\n| ช่องใน `train-config.json` | ค่า | หมายเหตุ |\n|---|---|---|\n| `image_size` | **1280** | ด้านยาวสุด 1280 px คงสัดส่วน 2481×3508 → ราว 905×1280 · ใช้ค่าเดียวกันตอนเทรน วัดคุณภาพ และ Serving |\n| `lora_rank` | **16** | `lora_alpha` = 32 · dropout 0.05 |\n| `epochs` | **3** | ครบ 3 รอบ ไม่ใช้ early stopping จากชุด test |\n| `batch_size` | **4** | micro-batch 1 ใบ × สะสม gradient 4 |\n| `learning_rate` | **2e-4** | cosine decay · warmup 5% · AdamW · SEED ตามสูตร nonce ของโจทย์กลาง |\n\nคงไว้ตาม lab2_vlm/code_reference/train.py: LoRA เฉพาะ Linear ของส่วนภาษา (q/k/v/o_proj, gate/up/down_proj) ไม่แตะ Vision Encoder · loss คิดเฉพาะ token คำตอบ JSON · `max_tokens` = 256 · `temperature` = 0\n\nตอนเปิด vLLM ใส่ `--enable-lora --max-lora-rank 16`\n\n## 2. เหตุผล\n\n### 2.1 เวลาเทรน ≤ 60 นาที\nฐานอ้างอิง LAB 2 บน RTX 4090 ใบเดียว: 800 ใบ × 2 epoch = 1,600 ภาพ ใช้ 9.2 นาที (400 step, VRAM 8.55 GB) ≈ 0.345 วินาทีต่อภาพ\n- งานนี้ 425 ใบ × 3 epoch = 1,275 ภาพ ≈ 320 step → ประมาณ 7.3 นาที\n- เผื่อ 2 เท่า ≈ 15 นาที · เผื่อ 4 เท่า ≈ 30 นาที ยังต่ำกว่า 60 นาทีอย่างน้อย 2 เท่า\n- ตัวเลขเหล่านี้เป็นค่าประมาณจาก LAB 2 ยังไม่ได้วัดจริง ค่าจริงต้องมาจากเวลาที่ล็อกในช่วง `train`\n- เทรนบน GPU 0 ใบเดียว ไม่ใช้ DDP\n\n### 2.2 image_size = 1280 · ความชัดของตัวเลข\nคะแนน `acc_all` ต้องถูกครบ `invoice_no`, `invoice_date`, `gross` ผิดหลักเดียวผิดทั้งใบ\n\n| image_size | ขนาดภาพ | token ภาพ (ประมาณ) | ความสูงตัวเลข (ประมาณ) | ผลที่คาด |\n|---|---|---|---|---|\n| 1024 | 724×1024 | ≈720 | ≈12 px | เร็วสุด แต่ 8/0 และ 3/8 และ , / . สับสนได้ เสี่ยงกับ gross |\n| **1280** | 905×1280 | ≈1,130 | ≈15 px | ตัวเลขยังชัด เวลาและ TTFT ยังมีที่ว่าง |\n| 1536 | 1086×1536 | ≈1,630 | ≈18 px | ชัดกว่า แต่ token มากกว่า 1280 ราว 45% ทำให้ TTFT ที่ N สูงแย่ลง |\n\n(สมมติตัวเลขสูง ~40 px ที่ภาพเต็ม คูณอัตราย่อ 0.365 · เป็นค่าประมาณ ต้องเปิดดูภาพจริง 3–5 ใบจาก train เพื่อยืนยันก่อนเทรน)\n\n### 2.3 SLO ttft_ms p95 ≤ 3,000 ms\n- TTFT = เวลารอคิว + prefill (Vision Encoder + token ภาพ + prompt) ภาพ 1280 px ให้ prefill ราว 1,300 token ต่อคำขอ ซึ่งสำหรับ 2B บน 4090 อยู่ระดับสิบถึงไม่กี่ร้อย ms เมื่อไม่มีคิว (ประมาณ ยังไม่วัด)\n- 1280 เก็บที่ว่างของงบ 3,000 ms ไว้ให้การรอคิวเมื่อ N สูง ทำให้ความจุของ c3 (2 replica หลัง NGINX least_conn) ไม่ลดลงเหมือน 1536\n- rank 16 เพิ่มต้นทุนตอนเสิร์ฟเล็กน้อยมาก ไม่เปลี่ยน TTFT อย่างมีนัยสำคัญ\n- เกณฑ์ผ่านของ 1 ขั้น: p95 ttft_ms ≤ 3,000 ms และ p5 speed_tps ≥ 15.0 และ error rate < 1% · ตัวเลขจริงต้องมาจาก loadgen_raw.jsonl ช่วง `load` เท่านั้น\n\n### 2.4 rank / epochs / learning_rate\n- rank 16: ต้องสอน JSON 7 ช่อง เลือก gross ไม่ใช่ net และอ่านตัวเลขแม่น ยากกว่า LAB 2 (rank 8) ความจุ 2 เท่า adapter ยังเล็ก (≈70 MB) rank 32 ขึ้นไปเสี่ยง overfit บน 425 ใบ\n- epochs 3: LAB 2 validation loss ยังลดใน epoch 2 (0.0253 → 0.0218) ข้อมูลน้อยกว่า (425 vs 800) จึงใช้ 3 epoch ให้ step รวม ≈320 ใกล้ 400 ของ LAB 2 · ไม่ถึง 5 เพราะเสี่ยงท่องจำ\n- learning_rate 2e-4: ค่าที่พิสูจน์แล้วใน LAB 2\n\n## 3. การตัดสินใจเมื่อผลไม่เป็นไปตามคาด (ใช้ validation 50 ใบเท่านั้น ห้ามใช้ test)\n| เหตุการณ์ | การปรับ |\n|---|---|\n| val loss หลัง epoch 3 สูงกว่า epoch 2 | ใช้ adapter epoch 2 และบันทึก epochs = 2 |\n| acc_all validation < 80.0 และ loss ยังลด | เพิ่มเป็น 4 epoch |\n| เวลาเทรนจริงเกิน 40 นาที | ลดเป็น 2 epoch |\n| acc_gross ต่ำเพราะตัวเลขผิดหลัก | ห้ามเปลี่ยน image_size หลังเทรน ถ้าเปลี่ยนต้องเทรนใหม่และรวมทุกรอบไม่เกิน 60 นาที |\n\n## 4. สิ่งที่ต้องยืนยันตอนรันจริง\n1. เวลาเทรนจริงจากช่วง `train` (≤ 60 นาที)\n2. acc_all บน validation และชุดวัดผลลับเทียบ Baseline (เป้า ≥ 80.0 และต่างจาก Baseline ≥ 5.0)\n3. p95 ttft_ms และ p5 speed_tps ต่อขั้น N ของ c1/c2/c3\n4. ตรวจด้วยตาว่าตัวเลขในภาพ 1280 px ยังอ่านออกก่อนเริ่มเทรน",
+     "reason": "ทั้งสองคำตอบเลือกค่าชุดเดียวและไม่ขัดโจทย์ แต่ A ตอบเกณฑ์ครบกว่า: คำนวณเวลาเทรนเป็นตัวเลข (≈7.3 นาที เผื่อ 4 เท่า ≈30 นาที) พร้อมบอกชัดว่าเป็นค่าประมาณ มีตารางเทียบ image_size พร้อมตัวเลขความชัด (token และความสูงตัวอักษร) อธิบายผลต่อ SLO ttft 3,000 ms และมีแผนปรับเมื่อผลไม่ตรงคาด B ถูกต้องและปลอดภัย (1024, rank 8, 2 epoch) แต่ตอบเรื่องความชัดของตัวเลขเป็นถ้อยคำกว้าง ๆ ไม่มีตัวเลขรองรับ และไม่ได้เทียบทางเลือก ข้อมูลอ้างอิงของ A (9.2 นาที, 400 step, 8.55 GB, val loss 0.0253→0.0218) ตรงกับ README ของ LAB 2 ส่วนคำว่า 180 ภาพในโจทย์หมายถึงเฟรม timelapse ไม่ใช่ข้อมูลเทรน จึงไม่กระทบ"
+    }
+   },
+   "value": "# DECISION · ค่า LoRA ของ InvoiceFlow (Qwen3-VL-2B-Instruct)\n\nบล็อก B07 · แทร็ก B ข้อ 3 · ป้ายเครื่อง hw-31b-e0ucnl\n\n## 1. ค่าที่เลือก (ชุดเดียว)\n\n| ช่องใน `train-config.json` | ค่า | หมายเหตุ |\n|---|---|---|\n| `image_size` | **1280** | ด้านยาวสุด 1280 px คงสัดส่วน 2481×3508 → ราว 905×1280 · ใช้ค่าเดียวกันตอนเทรน วัดคุณภาพ และ Serving |\n| `lora_rank` | **16** | `lora_alpha` = 32 · dropout 0.05 |\n| `epochs` | **3** | ครบ 3 รอบ ไม่ใช้ early stopping จากชุด test |\n| `batch_size` | **4** | micro-batch 1 ใบ × สะสม gradient 4 |\n| `learning_rate` | **2e-4** | cosine decay · warmup 5% · AdamW · SEED ตามสูตร nonce ของโจทย์กลาง |\n\nคงไว้ตาม lab2_vlm/code_reference/train.py: LoRA เฉพาะ Linear ของส่วนภาษา (q/k/v/o_proj, gate/up/down_proj) ไม่แตะ Vision Encoder · loss คิดเฉพาะ token คำตอบ JSON · `max_tokens` = 256 · `temperature` = 0\n\nตอนเปิด vLLM ใส่ `--enable-lora --max-lora-rank 16`\n\n## 2. เหตุผล\n\n### 2.1 เวลาเทรน ≤ 60 นาที\nฐานอ้างอิง LAB 2 บน RTX 4090 ใบเดียว: 800 ใบ × 2 epoch = 1,600 ภาพ ใช้ 9.2 นาที (400 step, VRAM 8.55 GB) ≈ 0.345 วินาทีต่อภาพ\n- งานนี้ 425 ใบ × 3 epoch = 1,275 ภาพ ≈ 320 step → ประมาณ 7.3 นาที\n- เผื่อ 2 เท่า ≈ 15 นาที · เผื่อ 4 เท่า ≈ 30 นาที ยังต่ำกว่า 60 นาทีอย่างน้อย 2 เท่า\n- ตัวเลขเหล่านี้เป็นค่าประมาณจาก LAB 2 ยังไม่ได้วัดจริง ค่าจริงต้องมาจากเวลาที่ล็อกในช่วง `train`\n- เทรนบน GPU 0 ใบเดียว ไม่ใช้ DDP\n\n### 2.2 image_size = 1280 · ความชัดของตัวเลข\nคะแนน `acc_all` ต้องถูกครบ `invoice_no`, `invoice_date`, `gross` ผิดหลักเดียวผิดทั้งใบ\n\n| image_size | ขนาดภาพ | token ภาพ (ประมาณ) | ความสูงตัวเลข (ประมาณ) | ผลที่คาด |\n|---|---|---|---|---|\n| 1024 | 724×1024 | ≈720 | ≈12 px | เร็วสุด แต่ 8/0 และ 3/8 และ , / . สับสนได้ เสี่ยงกับ gross |\n| **1280** | 905×1280 | ≈1,130 | ≈15 px | ตัวเลขยังชัด เวลาและ TTFT ยังมีที่ว่าง |\n| 1536 | 1086×1536 | ≈1,630 | ≈18 px | ชัดกว่า แต่ token มากกว่า 1280 ราว 45% ทำให้ TTFT ที่ N สูงแย่ลง |\n\n(สมมติตัวเลขสูง ~40 px ที่ภาพเต็ม คูณอัตราย่อ 0.365 · เป็นค่าประมาณ ต้องเปิดดูภาพจริง 3–5 ใบจาก train เพื่อยืนยันก่อนเทรน)\n\n### 2.3 SLO ttft_ms p95 ≤ 3,000 ms\n- TTFT = เวลารอคิว + prefill (Vision Encoder + token ภาพ + prompt) ภาพ 1280 px ให้ prefill ราว 1,300 token ต่อคำขอ ซึ่งสำหรับ 2B บน 4090 อยู่ระดับสิบถึงไม่กี่ร้อย ms เมื่อไม่มีคิว (ประมาณ ยังไม่วัด)\n- 1280 เก็บที่ว่างของงบ 3,000 ms ไว้ให้การรอคิวเมื่อ N สูง ทำให้ความจุของ c3 (2 replica หลัง NGINX least_conn) ไม่ลดลงเหมือน 1536\n- rank 16 เพิ่มต้นทุนตอนเสิร์ฟเล็กน้อยมาก ไม่เปลี่ยน TTFT อย่างมีนัยสำคัญ\n- เกณฑ์ผ่านของ 1 ขั้น: p95 ttft_ms ≤ 3,000 ms และ p5 speed_tps ≥ 15.0 และ error rate < 1% · ตัวเลขจริงต้องมาจาก loadgen_raw.jsonl ช่วง `load` เท่านั้น\n\n### 2.4 rank / epochs / learning_rate\n- rank 16: ต้องสอน JSON 7 ช่อง เลือก gross ไม่ใช่ net และอ่านตัวเลขแม่น ยากกว่า LAB 2 (rank 8) ความจุ 2 เท่า adapter ยังเล็ก (≈70 MB) rank 32 ขึ้นไปเสี่ยง overfit บน 425 ใบ\n- epochs 3: LAB 2 validation loss ยังลดใน epoch 2 (0.0253 → 0.0218) ข้อมูลน้อยกว่า (425 vs 800) จึงใช้ 3 epoch ให้ step รวม ≈320 ใกล้ 400 ของ LAB 2 · ไม่ถึง 5 เพราะเสี่ยงท่องจำ\n- learning_rate 2e-4: ค่าที่พิสูจน์แล้วใน LAB 2\n\n## 3. การตัดสินใจเมื่อผลไม่เป็นไปตามคาด (ใช้ validation 50 ใบเท่านั้น ห้ามใช้ test)\n| เหตุการณ์ | การปรับ |\n|---|---|\n| val loss หลัง epoch 3 สูงกว่า epoch 2 | ใช้ adapter epoch 2 และบันทึก epochs = 2 |\n| acc_all validation < 80.0 และ loss ยังลด | เพิ่มเป็น 4 epoch |\n| เวลาเทรนจริงเกิน 40 นาที | ลดเป็น 2 epoch |\n| acc_gross ต่ำเพราะตัวเลขผิดหลัก | ห้ามเปลี่ยน image_size หลังเทรน ถ้าเปลี่ยนต้องเทรนใหม่และรวมทุกรอบไม่เกิน 60 นาที |\n\n## 4. สิ่งที่ต้องยืนยันตอนรันจริง\n1. เวลาเทรนจริงจากช่วง `train` (≤ 60 นาที)\n2. acc_all บน validation และชุดวัดผลลับเทียบ Baseline (เป้า ≥ 80.0 และต่างจาก Baseline ≥ 5.0)\n3. p95 ttft_ms และ p5 speed_tps ต่อขั้น N ของ c1/c2/c3\n4. ตรวจด้วยตาว่าตัวเลขในภาพ 1280 px ยังอ่านออกก่อนเริ่มเทรน",
+   "error": "",
+   "out": "/workspace/.agent-team/invoiceflow-20261221-034121/out/B07.md",
+   "ended": "2026-12-21T03:42:59+07:00",
+   "duration_s": 95.4,
+   "review": null
+  },
+  "B09": {
+   "status": "ok",
+   "spec": "yolo",
+   "kind": null,
+   "type": "task",
+   "pinned": false,
+   "difficulty": 2,
+   "spec_node": {
+    "id": "B09",
+    "depends_on": [],
+    "difficulty": 2,
+    "cwd": "/workspace/plans/invoiceflow/app",
+    "timeout": 1800,
+    "prompt": "เป้าหมายรวมของโปรเจกต์: สร้างระบบ InvoiceFlow (แทร็ก B ข้อ 3 · ป้ายเครื่อง hw-31b-e0ucnl) โดยต่อยอดแกนเว็บของ BloodCount: เว็บพอร์ต 3430 พร้อมโหมดจำลอง และชุด AI สำหรับเทรน Qwen3-VL-2B LoRA เปิดบริการ vLLM บน 2 GPU วัดผล และเก็บหลักฐาน\nคุณรับผิดชอบบล็อก B09 (1 ใน 13 บล็อก): GPU serving: vLLM 2 replica และ NGINX\nรายละเอียดงาน: อ่าน /workspace/ref/b/docs/DESIGN.md และ REQUIREMENTS.md ก่อน ยึด path ชื่อ service และ data-testid ตามเอกสารทุกตัว โจทย์เต็มอยู่ที่ /workspace/ref/05_Final_Homework/ (README.md และ problems/) ห้ามใส่ค่า key จริงในไฟล์ใด โค้ดตั้งต้นคือระบบ BloodCount ของผู้ส่งคนเดียวกันที่ /workspace/plans/bloodcount/app (อ่านอย่างเดียว) สร้าง ai/serve/cluster.sh nginx.conf nginx_c1.conf nginx_c2.conf พอร์ต 8001 และ 8002 proxy_buffering off อ้างอิง /workspace/ref/03_week03/02_VastAi_Application/lab7_llm_serving_lb ตรวจว่า process VLLM::EngineCore หมดจริงก่อนเปิดแบบถัดไป\nไฟล์ผลที่ต้องเขียน: /workspace/plans/invoiceflow/app/ai/serve/cluster.sh (โฟลเดอร์ทำงานร่วมของทีม = /workspace/plans/invoiceflow/app)\nเกณฑ์เสร็จ (ต้องตรวจได้): bash -n และ nginx -t ผ่านทั้ง c1 c2 c3 · เรียกชื่อโมเดล baseline และ trained ได้จาก contract\nห้ามแก้หรือลบไฟล์ของบล็อกอื่น เขียนเฉพาะ ai/serve/cluster.sh\nห้ามทำงานนอกโฟลเดอร์ app/ ของแผนนี้\nเมื่อเสร็จ ตอบสั้น ๆ 1–2 บรรทัดว่าเขียนไฟล์อะไร (path) และผ่านเกณฑ์เสร็จหรือไม่",
+    "account": "yolo",
+    "type": "task",
+    "board": true
+   },
+   "depends_on": [],
+   "planned": "yolo2",
+   "started": "2026-12-21T03:41:24+07:00",
+   "account": "yolo2",
+   "model": "sonnet",
+   "effort": "medium",
+   "value": "เขียน `/workspace/plans/invoiceflow/app/ai/serve/cluster.sh` แล้ว `bash -n` ผ่าน และ `nginx -t` ผ่านทั้ง 3 ไฟล์ (c3 = `nginx.conf`, `nginx_c1.conf`, `nginx_c2.conf`) ตรวจด้วย docker `nginx:1.27` ผ่าน `cluster.sh test-nginx`\nยังไม่ได้ทดสอบ `up`, `kill-gpu1` และการเรียกโมเดล `baseline`/`trained` จริง เพราะเครื่องนี้ไม่มี vLLM และ GPU",
+   "error": "",
+   "out": "/workspace/.agent-team/invoiceflow-20261221-034121/out/B09.md",
+   "ended": "2026-12-21T03:42:25+07:00",
+   "duration_s": 61.5,
+   "review": null
+  },
+  "B02": {
+   "status": "ok",
+   "spec": "cyolo",
+   "kind": null,
+   "type": "task",
+   "pinned": false,
+   "difficulty": 2,
+   "spec_node": {
+    "id": "B02",
+    "depends_on": [
+     "B01"
+    ],
+    "difficulty": 2,
+    "cwd": "/workspace/plans/invoiceflow/app",
+    "timeout": 1800,
+    "prompt": "เป้าหมายรวมของโปรเจกต์: สร้างระบบ InvoiceFlow (แทร็ก B ข้อ 3 · ป้ายเครื่อง hw-31b-e0ucnl) โดยต่อยอดแกนเว็บของ BloodCount: เว็บพอร์ต 3430 พร้อมโหมดจำลอง และชุด AI สำหรับเทรน Qwen3-VL-2B LoRA เปิดบริการ vLLM บน 2 GPU วัดผล และเก็บหลักฐาน\nคุณรับผิดชอบบล็อก B02 (1 ใน 13 บล็อก): mock-ai แบบ OpenAI contract และ NGINX\nรายละเอียดงาน: อ่าน /workspace/ref/b/docs/DESIGN.md และ REQUIREMENTS.md ก่อน ยึด path ชื่อ service และ data-testid ตามเอกสารทุกตัว โจทย์เต็มอยู่ที่ /workspace/ref/05_Final_Homework/ (README.md และ problems/) ห้ามใส่ค่า key จริงในไฟล์ใด โค้ดตั้งต้นคือระบบ BloodCount ของผู้ส่งคนเดียวกันที่ /workspace/plans/bloodcount/app (อ่านอย่างเดียว) สร้าง mock-ai/server.py และ nginx/nginx.conf ตาม DESIGN 5 และ 9.3 มี logprobs ของ token ในค่า gross · g0 เป็น null · m<M> ให้ M ช่องแรกเป็น null\nไฟล์ผลที่ต้องเขียน: /workspace/plans/invoiceflow/app/mock-ai/server.py (โฟลเดอร์ทำงานร่วมของทีม = /workspace/plans/invoiceflow/app)\nเกณฑ์เสร็จ (ต้องตรวจได้): ตอบ /v1/chat/completions ตามชื่อไฟล์ ให้ conf_pct = 90 · poison และ fail2 ถูก · nginx -t ผ่าน\nไฟล์ของบล็อกก่อนหน้าที่ต้องอ่านก่อนเริ่ม (อ่านเองจากไฟล์ ไม่ต้องให้ใครส่งเนื้อหามา):\n- /workspace/plans/invoiceflow/app/docker-compose.yml (ผลของ B01: คัดแกนเว็บจาก BloodCount และปรับค่าตั้งต้น)\nห้ามแก้หรือลบไฟล์ของบล็อกอื่น เขียนเฉพาะ mock-ai/server.py\nห้ามทำงานนอกโฟลเดอร์ app/ ของแผนนี้\nเมื่อเสร็จ ตอบสั้น ๆ 1–2 บรรทัดว่าเขียนไฟล์อะไร (path) และผ่านเกณฑ์เสร็จหรือไม่",
+    "account": "cyolo",
+    "type": "task",
+    "board": true
+   },
+   "depends_on": [
+    "B01"
+   ],
+   "planned": "cyolo1",
+   "started": "2026-12-21T03:41:41+07:00",
+   "account": "cyolo1",
+   "model": "gpt-6-luna",
+   "effort": "medium",
+   "value": "เขียน [mock-ai/server.py](/workspace/plans/invoiceflow/app/mock-ai/server.py) แล้ว; syntax และการตรวจผลจำลองผ่าน รวม `conf_pct = 90`, `g0` เป็น null, และกติกา `m<M>`/`poison`/`fail2`  \n`nginx -t` ตรวจไม่ได้ เพราะไฟล์ NGINX ไม่มีในโฟลเดอร์งาน และขอบเขตกำหนดให้เขียนเฉพาะ `mock-ai/server.py`.",
+   "error": "",
+   "out": "/workspace/.agent-team/invoiceflow-20261221-034121/out/B02.md",
+   "ended": "2026-12-21T03:42:42+07:00",
+   "duration_s": 61.3,
+   "review": null
+  },
+  "B03": {
+   "status": "ok",
+   "spec": "yolo",
+   "kind": null,
+   "type": "task",
+   "pinned": false,
+   "difficulty": 2,
+   "spec_node": {
+    "id": "B03",
+    "depends_on": [
+     "B01"
+    ],
+    "difficulty": 2,
+    "cwd": "/workspace/plans/invoiceflow/app",
+    "timeout": 1800,
+    "prompt": "เป้าหมายรวมของโปรเจกต์: สร้างระบบ InvoiceFlow (แทร็ก B ข้อ 3 · ป้ายเครื่อง hw-31b-e0ucnl) โดยต่อยอดแกนเว็บของ BloodCount: เว็บพอร์ต 3430 พร้อมโหมดจำลอง และชุด AI สำหรับเทรน Qwen3-VL-2B LoRA เปิดบริการ vLLM บน 2 GPU วัดผล และเก็บหลักฐาน\nคุณรับผิดชอบบล็อก B03 (1 ใน 13 บล็อก): กติกา R1–R4 แปลงยอดเงิน และโหมดบั๊ก พร้อม unit test\nรายละเอียดงาน: อ่าน /workspace/ref/b/docs/DESIGN.md และ REQUIREMENTS.md ก่อน ยึด path ชื่อ service และ data-testid ตามเอกสารทุกตัว โจทย์เต็มอยู่ที่ /workspace/ref/05_Final_Homework/ (README.md และ problems/) ห้ามใส่ค่า key จริงในไฟล์ใด โค้ดตั้งต้นคือระบบ BloodCount ของผู้ส่งคนเดียวกันที่ /workspace/plans/bloodcount/app (อ่านอย่างเดียว) สร้าง web/lib/rules.ts web/lib/money.ts และ web/tests/*.test.ts ใช้จำนวนเต็มหน่วยเซนต์ อ่าน /workspace/ref/b/docs/TEST-DATA.md และสเปกโหมดบั๊กจาก /workspace/ref/b/docs/BUGS-SECRET.md ห้ามเขียนเนื้อหาของ BUGS-SECRET ลงคำตอบ board หรือ comment\nไฟล์ผลที่ต้องเขียน: /workspace/plans/invoiceflow/app/web/lib/rules.ts (โฟลเดอร์ทำงานร่วมของทีม = /workspace/plans/invoiceflow/app)\nเกณฑ์เสร็จ (ต้องตรวจได้): unit test ผ่านทุกค่าขอบใน TEST-DATA.md และตัวอย่างแปลงยอดเงินในโจทย์ เมื่อ BUG_MODE=0\nไฟล์ของบล็อกก่อนหน้าที่ต้องอ่านก่อนเริ่ม (อ่านเองจากไฟล์ ไม่ต้องให้ใครส่งเนื้อหามา):\n- /workspace/plans/invoiceflow/app/docker-compose.yml (ผลของ B01: คัดแกนเว็บจาก BloodCount และปรับค่าตั้งต้น)\nห้ามแก้หรือลบไฟล์ของบล็อกอื่น เขียนเฉพาะ web/lib/rules.ts\nห้ามทำงานนอกโฟลเดอร์ app/ ของแผนนี้\nเมื่อเสร็จ ตอบสั้น ๆ 1–2 บรรทัดว่าเขียนไฟล์อะไร (path) และผ่านเกณฑ์เสร็จหรือไม่",
+    "account": "yolo",
+    "type": "task",
+    "board": true
+   },
+   "depends_on": [
+    "B01"
+   ],
+   "planned": "yolo2",
+   "started": "2026-12-21T03:41:41+07:00",
+   "account": "yolo2",
+   "model": "sonnet",
+   "effort": "medium",
+   "value": "เขียน `/workspace/plans/invoiceflow/app/web/lib/rules.ts` แล้ว พร้อม `web/lib/money.ts` และ `web/tests/rules.test.ts` ผ่านเกณฑ์เสร็จ: เมื่อ `BUG_MODE=0` รัน `node --test tests/rules.test.ts` ผ่านครบ 28 จาก 28 เคส ครอบคลุมค่าขอบ R1–R4 และตารางหลายกติกาใน TEST-DATA.md ตัวอย่างแปลงยอดเงิน (`$ 8 250,00` เป็น 825000) และกรณี `gross_c` = −1 ที่ได้ `INVALID`",
+   "error": "",
+   "out": "/workspace/.agent-team/invoiceflow-20261221-034121/out/B03.md",
+   "ended": "2026-12-21T03:42:20+07:00",
+   "duration_s": 38.9,
+   "review": null
+  },
+  "B08": {
+   "status": "ok",
+   "spec": "yolo",
+   "kind": null,
+   "type": "task",
+   "pinned": false,
+   "difficulty": 3,
+   "spec_node": {
+    "id": "B08",
+    "depends_on": [
+     "B07"
+    ],
+    "difficulty": 3,
+    "cwd": "/workspace/plans/invoiceflow/app",
+    "timeout": 1800,
+    "prompt": "เป้าหมายรวมของโปรเจกต์: สร้างระบบ InvoiceFlow (แทร็ก B ข้อ 3 · ป้ายเครื่อง hw-31b-e0ucnl) โดยต่อยอดแกนเว็บของ BloodCount: เว็บพอร์ต 3430 พร้อมโหมดจำลอง และชุด AI สำหรับเทรน Qwen3-VL-2B LoRA เปิดบริการ vLLM บน 2 GPU วัดผล และเก็บหลักฐาน\nคุณรับผิดชอบบล็อก B08 (1 ใน 13 บล็อก): สคริปต์ข้อมูล เทรน LoRA และวัด validation\nรายละเอียดงาน: อ่าน /workspace/ref/b/docs/DESIGN.md และ REQUIREMENTS.md ก่อน ยึด path ชื่อ service และ data-testid ตามเอกสารทุกตัว โจทย์เต็มอยู่ที่ /workspace/ref/05_Final_Homework/ (README.md และ problems/) ห้ามใส่ค่า key จริงในไฟล์ใด โค้ดตั้งต้นคือระบบ BloodCount ของผู้ส่งคนเดียวกันที่ /workspace/plans/bloodcount/app (อ่านอย่างเดียว) สร้าง ai/train/prepare.py train.py validate.py prompt.md: SEED จาก nonce e0ucnl7yn7wj · loss เฉพาะส่วนคำตอบ · log ตาม schema · หยุดเองก่อน 55 นาที · adapter.tar.gz · ใช้ warmup_steps แทน warmup_ratio ตามข้อควรระวังในโจทย์กลาง\nไฟล์ผลที่ต้องเขียน: /workspace/plans/invoiceflow/app/ai/train/train.py (โฟลเดอร์ทำงานร่วมของทีม = /workspace/plans/invoiceflow/app)\nเกณฑ์เสร็จ (ต้องตรวจได้): ตรวจ syntax และ unit test ของ prepare ผ่าน · มีโหมด --smoke · split.json 425 และ 50 · ไม่แตะ split test\nไฟล์ของบล็อกก่อนหน้าที่ต้องอ่านก่อนเริ่ม (อ่านเองจากไฟล์ ไม่ต้องให้ใครส่งเนื้อหามา):\n- {{file:B07}} (ผลของ B07: ตัดสินค่า LoRA: image_size rank และ epoch)\nห้ามแก้หรือลบไฟล์ของบล็อกอื่น เขียนเฉพาะ ai/train/train.py\nห้ามทำงานนอกโฟลเดอร์ app/ ของแผนนี้\nเมื่อเสร็จ ตอบสั้น ๆ 1–2 บรรทัดว่าเขียนไฟล์อะไร (path) และผ่านเกณฑ์เสร็จหรือไม่",
+    "account": "yolo",
+    "type": "task",
+    "board": true
+   },
+   "depends_on": [
+    "B07"
+   ],
+   "planned": "yolo1",
+   "started": "2026-12-21T03:43:00+07:00",
+   "account": "yolo1",
+   "model": "opus",
+   "effort": "high",
+   "value": "ฉันเขียนไฟล์ `/workspace/plans/invoiceflow/app/ai/train/train.py` ไฟล์เดียว รวม `prepare` `train` `validate` `selftest` และ `all` ไว้ด้วยกัน ไม่ได้สร้าง prepare.py, validate.py และ prompt.md แยก เพราะงานนี้ให้เขียนได้เฉพาะ train.py ผ่านเกณฑ์เสร็จที่ตรวจในเครื่องนี้ได้ครบ: syntax ผ่าน, unit test ของ prepare ผ่าน 10/10, `prepare --smoke` รันผ่าน, มีโหมด `--smoke`, เทสยืนยัน split.json ได้ 425/50 และกันไม่ให้แตะ split test แต่ยังไม่ได้รันเทรนจริงหรือเทรนแบบ `--smoke` เพราะเครื่องนี้ไม่มี GPU และไม่มี torch",
+   "error": "",
+   "out": "/workspace/.agent-team/invoiceflow-20261221-034121/out/B08.md",
+   "ended": "2026-12-21T03:48:35+07:00",
+   "duration_s": 334.7,
+   "review": null
+  },
+  "B10": {
+   "status": "ok",
+   "spec": "yolo",
+   "kind": null,
+   "type": "task",
+   "pinned": false,
+   "difficulty": 2,
+   "spec_node": {
+    "id": "B10",
+    "depends_on": [
+     "B07",
+     "B09"
+    ],
+    "difficulty": 2,
+    "cwd": "/workspace/plans/invoiceflow/app",
+    "timeout": 1800,
+    "prompt": "เป้าหมายรวมของโปรเจกต์: สร้างระบบ InvoiceFlow (แทร็ก B ข้อ 3 · ป้ายเครื่อง hw-31b-e0ucnl) โดยต่อยอดแกนเว็บของ BloodCount: เว็บพอร์ต 3430 พร้อมโหมดจำลอง และชุด AI สำหรับเทรน Qwen3-VL-2B LoRA เปิดบริการ vLLM บน 2 GPU วัดผล และเก็บหลักฐาน\nคุณรับผิดชอบบล็อก B10 (1 ใน 13 บล็อก): สคริปต์วัดชุดลับและ validation\nรายละเอียดงาน: อ่าน /workspace/ref/b/docs/DESIGN.md และ REQUIREMENTS.md ก่อน ยึด path ชื่อ service และ data-testid ตามเอกสารทุกตัว โจทย์เต็มอยู่ที่ /workspace/ref/05_Final_Homework/ (README.md และ problems/) ห้ามใส่ค่า key จริงในไฟล์ใด โค้ดตั้งต้นคือระบบ BloodCount ของผู้ส่งคนเดียวกันที่ /workspace/plans/bloodcount/app (อ่านอย่างเดียว) สร้าง ai/eval/run_eval.py และ metrics.py คิด acc_all ตามโจทย์ ส่งพร้อมกัน 4 คำขอ ตามลำดับ ORDER ห้ามส่งซ้ำ\nไฟล์ผลที่ต้องเขียน: /workspace/plans/invoiceflow/app/ai/eval/run_eval.py (โฟลเดอร์ทำงานร่วมของทีม = /workspace/plans/invoiceflow/app)\nเกณฑ์เสร็จ (ต้องตรวจได้): ทดลองกับ mock แล้ว predictions ครบทุก id ตรง schema และ answer คำนวณซ้ำจาก raw ได้ตรง\nไฟล์ของบล็อกก่อนหน้าที่ต้องอ่านก่อนเริ่ม (อ่านเองจากไฟล์ ไม่ต้องให้ใครส่งเนื้อหามา):\n- {{file:B07}} (ผลของ B07: ตัดสินค่า LoRA: image_size rank และ epoch)\n- /workspace/plans/invoiceflow/app/ai/serve/cluster.sh (ผลของ B09: GPU serving: vLLM 2 replica และ NGINX)\nห้ามแก้หรือลบไฟล์ของบล็อกอื่น เขียนเฉพาะ ai/eval/run_eval.py\nห้ามทำงานนอกโฟลเดอร์ app/ ของแผนนี้\nเมื่อเสร็จ ตอบสั้น ๆ 1–2 บรรทัดว่าเขียนไฟล์อะไร (path) และผ่านเกณฑ์เสร็จหรือไม่",
+    "account": "yolo",
+    "type": "task",
+    "board": true
+   },
+   "depends_on": [
+    "B07",
+    "B09"
+   ],
+   "planned": "yolo2",
+   "started": "2026-12-21T03:43:00+07:00",
+   "account": "yolo2",
+   "model": "sonnet",
+   "effort": "medium",
+   "value": "เขียน `/workspace/plans/invoiceflow/app/ai/eval/run_eval.py` แล้ว และผ่านเกณฑ์เสร็จเมื่อทดลองกับ mock server ของแผนนี้ ส่งไป 6 ใบ ได้ predictions ครบทุก id ตรง schema และ `check` ยืนยันว่า `answer` คำนวณซ้ำจาก `raw` ได้ตรงทุกบรรทัด ลำดับตรง ORDER และสั่งรันซ้ำแล้วสคริปต์ปฏิเสธไม่ส่งซ้ำ ผล `acc_*` ที่สคริปต์คำนวณตรงกับที่นับด้วยมือ\n\n- **สิ่งที่ยังไม่ได้ทดลอง:** ยังไม่ได้ลองกับ vLLM/NGINX จริง และใช้ mock ที่ตอบเป็นรูป `*_c` ไม่ใช่ `gross` แบบข้อความ ส่วนกรณีที่โมเดลจริงตอบ `\"gross\": \"$ 8 825,67\"` เขียนรองรับไว้แล้ว แต่ยังไม่ได้ทดลอง\n- **ไม่มี `metrics.py`:** คำสั่งสุดท้ายให้เขียนเฉพาะ `run_eval.py` ผมจึงรวมการคิด `acc_all` และ `acc_*` อื่นไว้ในไฟล์เดียว (คำสั่ง `metrics`)\n- **ความเสี่ยง:** ยังไม่มีไฟล์ `results/train/prompt.md` (ตั้งเป็นค่าเริ่มต้นของ `--prompt`) และรูปแบบ `split.json` ของ validation ยังไม่ชัด สคริปต์เดาไว้ว่ามีคีย์ `validation` ที่ใส่ `id` กับ `ground_truth` หรือ `truth` มา ถ้าบล็อกอื่นใช้รูปแบบต่างออกไป ต้องปรับตรงนี้\n- **ข้อกำหนดของการรัน:** key มาจาก env `AI_API_KEY` อย่างเดียว ไม่เขียนลงไฟล์ และสคริปต์รับเฉพาะ base-url ที่เป็น 127.0.0.1",
+   "error": "",
+   "out": "/workspace/.agent-team/invoiceflow-20261221-034121/out/B10.md",
+   "ended": "2026-12-21T03:44:48+07:00",
+   "duration_s": 108.3,
+   "review": null
+  },
+  "B11": {
+   "status": "ok",
+   "spec": "yolo",
+   "kind": null,
+   "type": "task",
+   "pinned": false,
+   "difficulty": 2,
+   "spec_node": {
+    "id": "B11",
+    "depends_on": [
+     "B09"
+    ],
+    "difficulty": 2,
+    "cwd": "/workspace/plans/invoiceflow/app",
+    "timeout": 1800,
+    "prompt": "เป้าหมายรวมของโปรเจกต์: สร้างระบบ InvoiceFlow (แทร็ก B ข้อ 3 · ป้ายเครื่อง hw-31b-e0ucnl) โดยต่อยอดแกนเว็บของ BloodCount: เว็บพอร์ต 3430 พร้อมโหมดจำลอง และชุด AI สำหรับเทรน Qwen3-VL-2B LoRA เปิดบริการ vLLM บน 2 GPU วัดผล และเก็บหลักฐาน\nคุณรับผิดชอบบล็อก B11 (1 ใน 13 บล็อก): loadgen แบบ streaming และ failover\nรายละเอียดงาน: อ่าน /workspace/ref/b/docs/DESIGN.md และ REQUIREMENTS.md ก่อน ยึด path ชื่อ service และ data-testid ตามเอกสารทุกตัว โจทย์เต็มอยู่ที่ /workspace/ref/05_Final_Homework/ (README.md และ problems/) ห้ามใส่ค่า key จริงในไฟล์ใด โค้ดตั้งต้นคือระบบ BloodCount ของผู้ส่งคนเดียวกันที่ /workspace/plans/bloodcount/app (อ่านอย่างเดียว) สร้าง ai/loadgen/loadgen.py failover.py summarize.py t_first คือ chunk แรกที่มีข้อความ SLO ttft p95 ≤ 3000 ms speed p5 ≥ 15.0 error < 1%\nไฟล์ผลที่ต้องเขียน: /workspace/plans/invoiceflow/app/ai/loadgen/loadgen.py (โฟลเดอร์ทำงานร่วมของทีม = /workspace/plans/invoiceflow/app)\nเกณฑ์เสร็จ (ต้องตรวจได้): ทดลองกับ server ปลอมแบบ SSE แล้ว summary.json ตรงกับที่คำนวณซ้ำ · นับ stream_broken ถูก\nไฟล์ของบล็อกก่อนหน้าที่ต้องอ่านก่อนเริ่ม (อ่านเองจากไฟล์ ไม่ต้องให้ใครส่งเนื้อหามา):\n- /workspace/plans/invoiceflow/app/ai/serve/cluster.sh (ผลของ B09: GPU serving: vLLM 2 replica และ NGINX)\nห้ามแก้หรือลบไฟล์ของบล็อกอื่น เขียนเฉพาะ ai/loadgen/loadgen.py\nห้ามทำงานนอกโฟลเดอร์ app/ ของแผนนี้\nเมื่อเสร็จ ตอบสั้น ๆ 1–2 บรรทัดว่าเขียนไฟล์อะไร (path) และผ่านเกณฑ์เสร็จหรือไม่",
+    "account": "yolo",
+    "type": "task",
+    "board": true
+   },
+   "depends_on": [
+    "B09"
+   ],
+   "planned": "yolo1",
+   "started": "2026-12-21T03:42:26+07:00",
+   "account": "yolo1",
+   "model": "sonnet",
+   "effort": "medium",
+   "value": "เขียนไฟล์ `/workspace/plans/invoiceflow/app/ai/loadgen/loadgen.py` แล้ว ไฟล์เดียวมีคำสั่งย่อย `run`, `failover` และ `summarize` (ห้ามเขียนไฟล์อื่น จึงไม่ได้สร้าง failover.py และ summarize.py แยก)\n\nผ่านเกณฑ์เสร็จ: ผมทดลองกับ server SSE ปลอม แล้วคำนวณ `summary.json` ซ้ำด้วยโค้ดแยกอีกชุด ค่า requests, errors, ttft p95 และ speed p5 ตรงกันทั้ง 2 ขั้น นับ `stream_broken` ได้ 27 รายการ ตรงกับในไฟล์ raw\n\nผมไม่ได้รัน `failover` เต็ม 90 วินาที ใช้โค้ด `run_step` และ `summarize` ชุดเดียวกับ `run` แต่ส่วนที่ยิง `cluster.sh kill-gpu1` ที่วินาทีที่ 30 ยังไม่ได้ทดลอง",
+   "error": "",
+   "out": "/workspace/.agent-team/invoiceflow-20261221-034121/out/B11.md",
+   "ended": "2026-12-21T03:43:53+07:00",
+   "duration_s": 87.4,
+   "review": null
+  },
+  "B04": {
+   "status": "ok",
+   "spec": "any",
+   "kind": null,
+   "type": "review",
+   "pinned": false,
+   "difficulty": 3,
+   "spec_node": {
+    "id": "B04",
+    "depends_on": [
+     "B02",
+     "B03"
+    ],
+    "difficulty": 3,
+    "cwd": "/workspace/plans/invoiceflow/app",
+    "timeout": 2400,
+    "prompt": "เป้าหมายรวมของโปรเจกต์: สร้างระบบ InvoiceFlow (แทร็ก B ข้อ 3 · ป้ายเครื่อง hw-31b-e0ucnl) โดยต่อยอดแกนเว็บของ BloodCount: เว็บพอร์ต 3430 พร้อมโหมดจำลอง และชุด AI สำหรับเทรน Qwen3-VL-2B LoRA เปิดบริการ vLLM บน 2 GPU วัดผล และเก็บหลักฐาน\nคุณรับผิดชอบบล็อก B04 (1 ใน 13 บล็อก): ตัวเรียกโมเดล: ย่อภาพ แปลงคำตอบ และ conf_pct\nรายละเอียดงาน: อ่าน /workspace/ref/b/docs/DESIGN.md และ REQUIREMENTS.md ก่อน ยึด path ชื่อ service และ data-testid ตามเอกสารทุกตัว โจทย์เต็มอยู่ที่ /workspace/ref/05_Final_Homework/ (README.md และ problems/) ห้ามใส่ค่า key จริงในไฟล์ใด โค้ดตั้งต้นคือระบบ BloodCount ของผู้ส่งคนเดียวกันที่ /workspace/plans/bloodcount/app (อ่านอย่างเดียว) สร้าง web/lib/ai-client.ts และ test รวมกรณี token คร่อมขอบค่า gross เป็น null และยอดที่มีช่องว่างคั่นหลักพัน ต่อกับ dispatcher เดิมโดยไม่เปลี่ยน G4 G5\nไฟล์ผลที่ต้องเขียน: /workspace/plans/invoiceflow/app/web/lib/ai-client.ts (โฟลเดอร์ทำงานร่วมของทีม = /workspace/plans/invoiceflow/app)\nเกณฑ์เสร็จ (ต้องตรวจได้): แปลง JSON ครบ 7 ช่อง · conf_pct คิดจาก logprob ของ token ในค่า gross เท่านั้น · JSON เสียนับเป็นไม่สำเร็จตาม G5\nไฟล์ของบล็อกก่อนหน้าที่ต้องอ่านก่อนเริ่ม (อ่านเองจากไฟล์ ไม่ต้องให้ใครส่งเนื้อหามา):\n- /workspace/plans/invoiceflow/app/mock-ai/server.py (ผลของ B02: mock-ai แบบ OpenAI contract และ NGINX)\n- /workspace/plans/invoiceflow/app/web/lib/rules.ts (ผลของ B03: กติกา R1–R4 แปลงยอดเงิน และโหมดบั๊ก พร้อม unit test)\nห้ามแก้หรือลบไฟล์ของบล็อกอื่น เขียนเฉพาะ web/lib/ai-client.ts\nห้ามทำงานนอกโฟลเดอร์ app/ ของแผนนี้\nเมื่อเสร็จ ตอบสั้น ๆ 1–2 บรรทัดว่าเขียนไฟล์อะไร (path) และผ่านเกณฑ์เสร็จหรือไม่",
+    "type": "review",
+    "worker": "yolo",
+    "reviewer": "cyolo",
+    "criteria": "แปลง JSON ครบ 7 ช่อง · conf_pct คิดจาก logprob ของ token ในค่า gross เท่านั้น · JSON เสียนับเป็นไม่สำเร็จตาม G5 · ไฟล์ /workspace/plans/invoiceflow/app/web/lib/ai-client.ts มีอยู่จริงและตรงโจทย์ (เปิดไฟล์ตรวจเอง)",
+    "max_rounds": 2,
+    "review_difficulty": 3,
+    "account": "any",
+    "board": true
+   },
+   "depends_on": [
+    "B02",
+    "B03"
+   ],
+   "started": "2026-12-21T03:42:43+07:00",
+   "account": "cyolo1",
+   "model": "gpt-6-luna",
+   "effort": "high",
+   "rounds": 1,
+   "value": "ฉันเขียน `/workspace/plans/invoiceflow/app/web/lib/ai-client.ts` แล้ว และผ่านเกณฑ์เสร็จครบทั้ง 3 ข้อ เทส `node --test tests/ai-client.test.ts` ผ่าน 18/18 รวมกรณี token คร่อมขอบ, gross เป็น null และยอดที่มีช่องว่างคั่นหลักพัน และรวมการต่อกับ `mock-ai/server.py` ของจริง (fail2 กับ poison) ส่วน `tsc --strict` ไม่มี error\nไฟล์เทสอยู่ที่ `web/tests/ai-client.test.ts` เป็นไฟล์ใหม่นอกเหนือจาก `ai-client.ts` เพราะงานสั่งให้ทำ test ด้วย ไฟล์ `predict()` ยังรับและคืนค่าแบบเดียวกับ BloodCount จึงต่อกับ dispatcher เดิมได้โดยไม่ต้องแก้ G4 G5",
+   "error": "",
+   "out": "/workspace/.agent-team/invoiceflow-20261221-034121/out/B04.md",
+   "ended": "2026-12-21T03:47:25+07:00",
+   "duration_s": 282.5,
+   "review": "APPROVED รอบ 1 โดย cyolo1"
+  },
+  "B05": {
+   "status": "ok",
+   "spec": "yolo",
+   "kind": null,
+   "type": "task",
+   "pinned": false,
+   "difficulty": 2,
+   "spec_node": {
+    "id": "B05",
+    "depends_on": [
+     "B03"
+    ],
+    "difficulty": 2,
+    "cwd": "/workspace/plans/invoiceflow/app",
+    "timeout": 1800,
+    "prompt": "เป้าหมายรวมของโปรเจกต์: สร้างระบบ InvoiceFlow (แทร็ก B ข้อ 3 · ป้ายเครื่อง hw-31b-e0ucnl) โดยต่อยอดแกนเว็บของ BloodCount: เว็บพอร์ต 3430 พร้อมโหมดจำลอง และชุด AI สำหรับเทรน Qwen3-VL-2B LoRA เปิดบริการ vLLM บน 2 GPU วัดผล และเก็บหลักฐาน\nคุณรับผิดชอบบล็อก B05 (1 ใน 13 บล็อก): API และรายงานตามข้อมูลใบแจ้งหนี้\nรายละเอียดงาน: อ่าน /workspace/ref/b/docs/DESIGN.md และ REQUIREMENTS.md ก่อน ยึด path ชื่อ service และ data-testid ตามเอกสารทุกตัว โจทย์เต็มอยู่ที่ /workspace/ref/05_Final_Homework/ (README.md และ problems/) ห้ามใส่ค่า key จริงในไฟล์ใด โค้ดตั้งต้นคือระบบ BloodCount ของผู้ส่งคนเดียวกันที่ /workspace/plans/bloodcount/app (อ่านอย่างเดียว) ปรับ API และ web/lib/report.ts ให้ตรงกับ DESIGN ของข้อนี้ คงกติกา G1–G12 เดิม\nไฟล์ผลที่ต้องเขียน: /workspace/plans/invoiceflow/app/web/app/api/results/route.ts (โฟลเดอร์ทำงานร่วมของทีม = /workspace/plans/invoiceflow/app)\nเกณฑ์เสร็จ (ต้องตรวจได้): API คืนครบ 7 ช่อง · เกณฑ์สีแดง 80.0 · CSV 9 คอลัมน์\nไฟล์ของบล็อกก่อนหน้าที่ต้องอ่านก่อนเริ่ม (อ่านเองจากไฟล์ ไม่ต้องให้ใครส่งเนื้อหามา):\n- /workspace/plans/invoiceflow/app/web/lib/rules.ts (ผลของ B03: กติกา R1–R4 แปลงยอดเงิน และโหมดบั๊ก พร้อม unit test)\nห้ามแก้หรือลบไฟล์ของบล็อกอื่น เขียนเฉพาะ web/app/api/results/route.ts\nห้ามทำงานนอกโฟลเดอร์ app/ ของแผนนี้\nเมื่อเสร็จ ตอบสั้น ๆ 1–2 บรรทัดว่าเขียนไฟล์อะไร (path) และผ่านเกณฑ์เสร็จหรือไม่",
+    "account": "yolo",
+    "type": "task",
+    "board": true
+   },
+   "depends_on": [
+    "B03"
+   ],
+   "planned": "yolo2",
+   "started": "2026-12-21T03:42:20+07:00",
+   "account": "yolo2",
+   "model": "sonnet",
+   "effort": "medium",
+   "value": "เขียนไฟล์ `/workspace/plans/invoiceflow/app/web/app/api/results/route.ts` แล้ว แต่ยังไม่ได้รันหรือทดสอบ เพราะ `lib/auth.ts` กับ `lib/db.ts` ยังไม่มีในแผนนี้ ผมจึงตรวจจากการอ่านโค้ดเท่านั้น ตามนั้นเกณฑ์ผ่านทั้งสามข้อ: คืนครบ 7 ช่อง, เกณฑ์สีแดงคือ < 80.0 (800 หน่วยละ 0.1) และ CSV 9 คอลัมน์ตาม G11\n\n- **การออกแบบ:** route นี้ใช้ `requireRole`/`errorResponse` จาก `lib/auth` และ `query` จาก `lib/db` โดยตั้งใจให้ตรงกับ BloodCount ส่วนการคำนวณรายงานเขียนไว้ในไฟล์เอง ไม่พึ่ง `lib/report.ts` เพราะผมเขียนได้เฉพาะไฟล์นี้\n- **API:** `GET /api/results` คืนรายการตามสิทธิ์ ส่วน `?view=report&date=…[&format=csv]` คืนรายงานรายวัน (เฉพาะผู้ตรวจทาน) ผมเลือกรูปแบบนี้เองเพราะเอกสารไม่ได้ระบุ path ของ API นี้\n- **ยอดเงิน:** `answer` ส่งยอดเงินเป็นสตริงทศนิยม 2 ตำแหน่ง (`net`/`vat`/`gross`) แปลงจาก `*_c` ที่เป็นสตางค์ในฐานข้อมูล",
+   "error": "",
+   "out": "/workspace/.agent-team/invoiceflow-20261221-034121/out/B05.md",
+   "ended": "2026-12-21T03:43:00+07:00",
+   "duration_s": 40.5,
+   "review": null
+  },
+  "B12": {
+   "status": "ok",
+   "spec": "yolo",
+   "kind": null,
+   "type": "task",
+   "pinned": false,
+   "difficulty": 1,
+   "spec_node": {
+    "id": "B12",
+    "depends_on": [
+     "B08"
+    ],
+    "difficulty": 1,
+    "cwd": "/workspace/plans/invoiceflow/app",
+    "timeout": 1800,
+    "prompt": "เป้าหมายรวมของโปรเจกต์: สร้างระบบ InvoiceFlow (แทร็ก B ข้อ 3 · ป้ายเครื่อง hw-31b-e0ucnl) โดยต่อยอดแกนเว็บของ BloodCount: เว็บพอร์ต 3430 พร้อมโหมดจำลอง และชุด AI สำหรับเทรน Qwen3-VL-2B LoRA เปิดบริการ vLLM บน 2 GPU วัดผล และเก็บหลักฐาน\nคุณรับผิดชอบบล็อก B12 (1 ใน 13 บล็อก): ปรับ Live Training Dashboard\nรายละเอียดงาน: อ่าน /workspace/ref/b/docs/DESIGN.md และ REQUIREMENTS.md ก่อน ยึด path ชื่อ service และ data-testid ตามเอกสารทุกตัว โจทย์เต็มอยู่ที่ /workspace/ref/05_Final_Homework/ (README.md และ problems/) ห้ามใส่ค่า key จริงในไฟล์ใด โค้ดตั้งต้นคือระบบ BloodCount ของผู้ส่งคนเดียวกันที่ /workspace/plans/bloodcount/app (อ่านอย่างเดียว) คัดลอก dashboard/ จาก BloodCount แล้วปรับตัวชี้วัดและป้ายเครื่อง\nไฟล์ผลที่ต้องเขียน: /workspace/plans/invoiceflow/app/dashboard/server.py (โฟลเดอร์ทำงานร่วมของทีม = /workspace/plans/invoiceflow/app)\nเกณฑ์เสร็จ (ต้องตรวจได้): อ่าน log ของข้อนี้ แสดง loss และ acc_all · timelapse ทุก 20 วินาที\nไฟล์ของบล็อกก่อนหน้าที่ต้องอ่านก่อนเริ่ม (อ่านเองจากไฟล์ ไม่ต้องให้ใครส่งเนื้อหามา):\n- /workspace/plans/invoiceflow/app/ai/train/train.py (ผลของ B08: สคริปต์ข้อมูล เทรน LoRA และวัด validation)\nห้ามแก้หรือลบไฟล์ของบล็อกอื่น เขียนเฉพาะ dashboard/server.py\nห้ามทำงานนอกโฟลเดอร์ app/ ของแผนนี้\nเมื่อเสร็จ ตอบสั้น ๆ 1–2 บรรทัดว่าเขียนไฟล์อะไร (path) และผ่านเกณฑ์เสร็จหรือไม่",
+    "account": "yolo",
+    "type": "task",
+    "board": true
+   },
+   "depends_on": [
+    "B08"
+   ],
+   "planned": "yolo2",
+   "started": "2026-12-21T03:48:35+07:00",
+   "account": "yolo2",
+   "model": "haiku",
+   "effort": "low",
+   "value": "เขียนไฟล์ `/workspace/plans/invoiceflow/app/dashboard/server.py` แล้ว **ผ่านเกณฑ์บางส่วน**: ทดสอบด้วย log จำลองที่สร้างในโฟลเดอร์ `/tmp` ได้ `loss` และ `acc_all` ออกมาจาก `/api/state` และหน้าเว็บตอบ 200 แต่ยังไม่ได้อ่าน log จริงของการเทรน เพราะยังไม่มีไฟล์ใน `results/train/`\n\n- **ส่วนที่ผ่าน:** ตัวชี้วัดเป็น `acc_all` (%) ตาม `val_metric` ของ `train.py`, ป้ายเครื่องเป็น `hw-31b-e0ucnl`, path ผลอยู่ที่ `hw/results` (อ่าน `train/` ให้อัตโนมัติ), และแถวที่ค่าว่างจะไม่ทำให้ API พัง\n- **ยังไม่ผ่าน:** เกณฑ์ timelapse ทุก 20 วินาที ไม่ได้ตรวจ เพราะ `timelapse.mjs` ยังไม่ได้คัดลอกมา (ข้อจำกัด \"เขียนเฉพาะ server.py\") ต้องคัดลอกหรือให้บล็อกที่รับผิดชอบ timelapse เป็นคนทำ\n- **การตัดสินใจของผม:** ปรับจาก BloodCount คือ เปลี่ยน tag/nonce, เปลี่ยนกราฟ val เป็น acc_all สเกล 0–100, และเพิ่ม `last_val` ใน API",
+   "error": "",
+   "out": "/workspace/.agent-team/invoiceflow-20261221-034121/out/B12.md",
+   "ended": "2026-12-21T03:49:34+07:00",
+   "duration_s": 58.5,
+   "review": null
+  },
+  "B06": {
+   "status": "ok",
+   "spec": "yolo",
+   "kind": null,
+   "type": "task",
+   "pinned": false,
+   "difficulty": 2,
+   "spec_node": {
+    "id": "B06",
+    "depends_on": [
+     "B05"
+    ],
+    "difficulty": 2,
+    "cwd": "/workspace/plans/invoiceflow/app",
+    "timeout": 1800,
+    "prompt": "เป้าหมายรวมของโปรเจกต์: สร้างระบบ InvoiceFlow (แทร็ก B ข้อ 3 · ป้ายเครื่อง hw-31b-e0ucnl) โดยต่อยอดแกนเว็บของ BloodCount: เว็บพอร์ต 3430 พร้อมโหมดจำลอง และชุด AI สำหรับเทรน Qwen3-VL-2B LoRA เปิดบริการ vLLM บน 2 GPU วัดผล และเก็บหลักฐาน\nคุณรับผิดชอบบล็อก B06 (1 ใน 13 บล็อก): หน้าเว็บ InvoiceFlow\nรายละเอียดงาน: อ่าน /workspace/ref/b/docs/DESIGN.md และ REQUIREMENTS.md ก่อน ยึด path ชื่อ service และ data-testid ตามเอกสารทุกตัว โจทย์เต็มอยู่ที่ /workspace/ref/05_Final_Homework/ (README.md และ problems/) ห้ามใส่ค่า key จริงในไฟล์ใด โค้ดตั้งต้นคือระบบ BloodCount ของผู้ส่งคนเดียวกันที่ /workspace/plans/bloodcount/app (อ่านอย่างเดียว) ปรับทุกหน้าให้ใช้ชื่อและข้อมูลของใบแจ้งหนี้ มีภาพต้นฉบับเทียบกับข้อมูลที่อ่านได้\nไฟล์ผลที่ต้องเขียน: /workspace/plans/invoiceflow/app/web/app/results/page.tsx (โฟลเดอร์ทำงานร่วมของทีม = /workspace/plans/invoiceflow/app)\nเกณฑ์เสร็จ (ต้องตรวจได้): แสดง 7 ช่องและยอดเป็นดอลลาร์ · ช่องที่อ่านไม่ได้แสดงชัด · data-testid ครบตาม DESIGN 9.4\nไฟล์ของบล็อกก่อนหน้าที่ต้องอ่านก่อนเริ่ม (อ่านเองจากไฟล์ ไม่ต้องให้ใครส่งเนื้อหามา):\n- /workspace/plans/invoiceflow/app/web/app/api/results/route.ts (ผลของ B05: API และรายงานตามข้อมูลใบแจ้งหนี้)\nห้ามแก้หรือลบไฟล์ของบล็อกอื่น เขียนเฉพาะ web/app/results/page.tsx\nห้ามทำงานนอกโฟลเดอร์ app/ ของแผนนี้\nเมื่อเสร็จ ตอบสั้น ๆ 1–2 บรรทัดว่าเขียนไฟล์อะไร (path) และผ่านเกณฑ์เสร็จหรือไม่",
+    "account": "yolo",
+    "type": "task",
+    "board": true
+   },
+   "depends_on": [
+    "B05"
+   ],
+   "planned": "yolo2",
+   "started": "2026-12-21T03:43:01+07:00",
+   "account": "yolo2",
+   "model": "sonnet",
+   "effort": "medium",
+   "value": "เขียนไฟล์ `/workspace/plans/invoiceflow/app/web/app/results/page.tsx` แล้ว ผ่านเกณฑ์เสร็จตามโค้ด แต่ยังไม่ได้รันหน้าเว็บจริง เพราะ `lib/auth`, `lib/db` และ `ui.tsx` ยังไม่มีในแผนนี้ ผมตรวจแค่ฟังก์ชันจัดรูปแบบยอดเป็นดอลลาร์ด้วย node ซึ่งให้ `$1,234,567.00` ถูกต้อง\n\n- **7 ช่องและยอด:** หน้าแสดงเลขที่ใบแจ้งหนี้ วันที่ ผู้ขาย ลูกค้า และยอด Net, VAT, Gross เป็นดอลลาร์ ช่องที่เป็น null แสดงคำว่า \"อ่านไม่ได้\" ตัวแดงบนพื้นแดงอ่อน และมี `data-readable=\"false\"` กำกับ\n- **ภาพต้นฉบับ:** แต่ละแถวมีภาพย่อจาก `/api/items/{id}/image` วางข้างข้อมูลที่อ่านได้ และลิงก์ไปหน้า `/results/{id}`\n- **data-testid:** `result-row` ครบทุกแอตทริบิวต์ตาม DESIGN 9.4 ปุ่ม `override-open` เห็นเฉพาะผู้ตรวจทาน และกล่องแก้ผลมี `override-status`, `override-reason`, `override-submit`, `override-error` ครบ",
+   "error": "",
+   "out": "/workspace/.agent-team/invoiceflow-20261221-034121/out/B06.md",
+   "ended": "2026-12-21T03:43:49+07:00",
+   "duration_s": 47.6,
+   "review": null
+  },
+  "B13": {
+   "status": "ok",
+   "spec": "yolo",
+   "kind": null,
+   "type": "task",
+   "pinned": false,
+   "difficulty": 3,
+   "spec_node": {
+    "id": "B13",
+    "depends_on": [
+     "B04",
+     "B06",
+     "B10",
+     "B11",
+     "B12"
+    ],
+    "difficulty": 3,
+    "cwd": "/workspace/plans/invoiceflow/app",
+    "timeout": 3000,
+    "prompt": "เป้าหมายรวมของโปรเจกต์: สร้างระบบ InvoiceFlow (แทร็ก B ข้อ 3 · ป้ายเครื่อง hw-31b-e0ucnl) โดยต่อยอดแกนเว็บของ BloodCount: เว็บพอร์ต 3430 พร้อมโหมดจำลอง และชุด AI สำหรับเทรน Qwen3-VL-2B LoRA เปิดบริการ vLLM บน 2 GPU วัดผล และเก็บหลักฐาน\nคุณรับผิดชอบบล็อก B13 (1 ใน 13 บล็อก): รวมระบบและ smoke test\nรายละเอียดงาน: อ่าน /workspace/ref/b/docs/DESIGN.md และ REQUIREMENTS.md ก่อน ยึด path ชื่อ service และ data-testid ตามเอกสารทุกตัว โจทย์เต็มอยู่ที่ /workspace/ref/05_Final_Homework/ (README.md และ problems/) ห้ามใส่ค่า key จริงในไฟล์ใด โค้ดตั้งต้นคือระบบ BloodCount ของผู้ส่งคนเดียวกันที่ /workspace/plans/bloodcount/app (อ่านอย่างเดียว) รันระบบจริงด้วย docker ใน container นี้ หยุดระบบ BloodCount ก่อนเพราะใช้พอร์ต 3430 เหมือนกัน บันทึกผลจริงรายข้อ ห้ามเปิด BUG_MODE=1 และห้ามเขียนว่าผ่านถ้าไม่ได้รัน\nไฟล์ผลที่ต้องเขียน: /workspace/plans/invoiceflow/app/SMOKE.md (โฟลเดอร์ทำงานร่วมของทีม = /workspace/plans/invoiceflow/app)\nเกณฑ์เสร็จ (ต้องตรวจได้): docker compose up -d --build จากโฟลเดอร์ใหม่แล้ว health ตอบ 200 · V1–V16 ใน DESIGN 9.5 ผ่าน หรือบันทึกข้อที่ไม่ผ่านตามจริง\nไฟล์ของบล็อกก่อนหน้าที่ต้องอ่านก่อนเริ่ม (อ่านเองจากไฟล์ ไม่ต้องให้ใครส่งเนื้อหามา):\n- /workspace/plans/invoiceflow/app/web/lib/ai-client.ts (ผลของ B04: ตัวเรียกโมเดล: ย่อภาพ แปลงคำตอบ และ conf_pct)\n- /workspace/plans/invoiceflow/app/web/app/results/page.tsx (ผลของ B06: หน้าเว็บ InvoiceFlow)\n- /workspace/plans/invoiceflow/app/ai/eval/run_eval.py (ผลของ B10: สคริปต์วัดชุดลับและ validation)\n- /workspace/plans/invoiceflow/app/ai/loadgen/loadgen.py (ผลของ B11: loadgen แบบ streaming และ failover)\n- /workspace/plans/invoiceflow/app/dashboard/server.py (ผลของ B12: ปรับ Live Training Dashboard)\nบล็อกนี้เป็นบล็อกรวมระบบ/ทดสอบสุดท้าย (รันคนเดียว) แก้ไฟล์ของบล็อกอื่นได้เท่าที่จำเป็นเพื่อรวมและทดสอบ\nห้ามทำงานนอกโฟลเดอร์ app/ ของแผนนี้\nเมื่อเสร็จ ตอบสั้น ๆ 1–2 บรรทัดว่าเขียนไฟล์อะไร (path) และผ่านเกณฑ์เสร็จหรือไม่",
+    "account": "yolo",
+    "type": "task",
+    "board": true
+   },
+   "depends_on": [
+    "B04",
+    "B06",
+    "B10",
+    "B11",
+    "B12"
+   ],
+   "planned": "yolo2",
+   "started": "2026-12-21T03:49:34+07:00",
+   "account": "yolo2",
+   "model": "opus",
+   "effort": "high",
+   "value": "I wrote `/workspace/plans/invoiceflow/app/SMOKE.md`, and the completion criteria are met. On a fresh copy of the folder, `docker compose up -d --build` got `/api/health` to answer 200 `{\"status\":\"ok\"}` (about 71 s without build cache). V1–V16 all passed, run from that fresh copy. V17 was not run, because it needs `BUG_MODE=1`, which this task forbids.\n\nTo get the system to build at all, I ported the missing web pieces from BloodCount (package.json, Dockerfile, auth/db/dispatcher, the other pages and APIs, the nginx conf and `.env.example`) and adapted them to InvoiceFlow. The smoke script is at `smoke/smoke.py`, and its raw results are in `smoke/out/`. The system is now running from `app/`, and BloodCount is stopped.",
+   "error": "",
+   "out": "/workspace/.agent-team/invoiceflow-20261221-034121/out/B13.md",
+   "ended": "2026-12-21T04:02:18+07:00",
+   "duration_s": 764.1,
+   "review": null
+  }
+ },
+ "accounts": {
+  "cyolo1": {
+   "check": "ready",
+   "check_detail": "ตอบ OK ใน 4.5s",
+   "role": "ลูกทีม",
+   "stopped": false,
+   "quota": {
+    "account": "cyolo1",
+    "source": "sessions rollout",
+    "as_of": "2026-12-21T02:58:06+07:00",
+    "primary": {
+     "used_percent": 0.0,
+     "window_minutes": 43200,
+     "resets": "2027-01-20 02:58"
+    },
+    "week_pct": 0,
+    "plan": "free"
+   }
+  },
+  "yolo1": {
+   "check": "ready",
+   "check_detail": "ตอบ OK ใน 2.4s",
+   "role": "ลูกทีม",
+   "stopped": true,
+   "quota": {
+    "account": "yolo1",
+    "as_of": "2026-12-21T03:41:21+07:00",
+    "source": "/usage",
+    "session_pct": 69,
+    "session_resets": "",
+    "week_pct": 31,
+    "week_resets": ""
+   },
+   "stop_reason": "โควตา 85% ≥ เกณฑ์ 80%"
+  },
+  "yolo2": {
+   "check": "ready",
+   "check_detail": "ตอบ OK ใน 2.3s",
+   "role": "ลูกทีม",
+   "stopped": false,
+   "quota": {
+    "account": "yolo2",
+    "as_of": "2026-12-21T03:41:23+07:00",
+    "source": "/usage",
+    "session_pct": 27,
+    "session_resets": "",
+    "week_pct": 8,
+    "week_resets": ""
+   }
+  }
+ },
+ "running": [],
+ "switches": [
+  {
+   "node": "B12",
+   "from": "yolo1",
+   "to": "yolo2",
+   "reason": "บัญชี yolo1 หยุดรับงาน: โควตา 85% ≥ เกณฑ์ 80%",
+   "ts": "2026-12-21T03:48:35+07:00"
+  },
+  {
+   "node": "B13",
+   "from": "yolo1",
+   "to": "yolo2",
+   "reason": "บัญชี yolo1 หยุดรับงาน: โควตา 85% ≥ เกณฑ์ 80%",
+   "ts": "2026-12-21T03:48:35+07:00"
+  }
+ ],
+ "lead_history": [],
+ "events": [
+  {
+   "account": "yolo1",
+   "reason": "โควตา 85% ≥ เกณฑ์ 80%",
+   "ts": "2026-12-21T03:48:35+07:00",
+   "event": "worker_stop"
+  },
+  {
+   "node": "B12",
+   "to": "yolo2",
+   "reason": "บัญชี yolo1 หยุดรับงาน: โควตา 85% ≥ เกณฑ์ 80%",
+   "from": "yolo1",
+   "ts": "2026-12-21T03:48:35+07:00",
+   "event": "worker_switch"
+  },
+  {
+   "node": "B13",
+   "to": "yolo2",
+   "reason": "บัญชี yolo1 หยุดรับงาน: โควตา 85% ≥ เกณฑ์ 80%",
+   "from": "yolo1",
+   "ts": "2026-12-21T03:48:35+07:00",
+   "event": "worker_switch"
+  }
+ ],
+ "leader": {},
+ "final": null,
+ "pool": [
+  "cyolo1",
+  "yolo1",
+  "yolo2"
+ ]
+}

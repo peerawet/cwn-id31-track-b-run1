@@ -1,0 +1,191 @@
+{
+  "goal": "สร้างระบบ InvoiceFlow (แทร็ก B ข้อ 3 · ป้ายเครื่อง hw-31b-e0ucnl) โดยต่อยอดแกนเว็บของ BloodCount: เว็บพอร์ต 3430 พร้อมโหมดจำลอง และชุด AI สำหรับเทรน Qwen3-VL-2B LoRA เปิดบริการ vLLM บน 2 GPU วัดผล และเก็บหลักฐาน",
+  "name": "invoiceflow",
+  "blocks": [
+    {
+      "id": "B01",
+      "title": "คัดแกนเว็บจาก BloodCount และปรับค่าตั้งต้น",
+      "size": "S",
+      "depends_on": [],
+      "skill": "yolo",
+      "difficulty": 2,
+      "output": "docker-compose.yml",
+      "done": "docker compose config ผ่าน · ไม่เหลือคำว่า bloodcount rbc wbc หรือป้าย hw-31a",
+      "detail": "อ่าน /workspace/ref/b/docs/DESIGN.md และ REQUIREMENTS.md ก่อน ยึด path ชื่อ service และ data-testid ตามเอกสารทุกตัว โจทย์เต็มอยู่ที่ /workspace/ref/05_Final_Homework/ (README.md และ problems/) ห้ามใส่ค่า key จริงในไฟล์ใด โค้ดตั้งต้นคือระบบ BloodCount ของผู้ส่งคนเดียวกันที่ /workspace/plans/bloodcount/app (อ่านอย่างเดียว) คัดลอก docker-compose.yml .env.example web/ และโครงอื่นมาที่ app/ แล้วปรับชื่อ ป้ายเครื่อง และคอลัมน์ answer ลบกติกาเดิมออก",
+      "timeout": 1800
+    },
+    {
+      "id": "B02",
+      "title": "mock-ai แบบ OpenAI contract และ NGINX",
+      "size": "S",
+      "depends_on": [
+        "B01"
+      ],
+      "skill": "cyolo",
+      "difficulty": 2,
+      "output": "mock-ai/server.py",
+      "done": "ตอบ /v1/chat/completions ตามชื่อไฟล์ ให้ conf_pct = 90 · poison และ fail2 ถูก · nginx -t ผ่าน",
+      "detail": "อ่าน /workspace/ref/b/docs/DESIGN.md และ REQUIREMENTS.md ก่อน ยึด path ชื่อ service และ data-testid ตามเอกสารทุกตัว โจทย์เต็มอยู่ที่ /workspace/ref/05_Final_Homework/ (README.md และ problems/) ห้ามใส่ค่า key จริงในไฟล์ใด โค้ดตั้งต้นคือระบบ BloodCount ของผู้ส่งคนเดียวกันที่ /workspace/plans/bloodcount/app (อ่านอย่างเดียว) สร้าง mock-ai/server.py และ nginx/nginx.conf ตาม DESIGN 5 และ 9.3 มี logprobs ของ token ในค่า gross · g0 เป็น null · m<M> ให้ M ช่องแรกเป็น null",
+      "timeout": 1800
+    },
+    {
+      "id": "B03",
+      "title": "กติกา R1–R4 แปลงยอดเงิน และโหมดบั๊ก พร้อม unit test",
+      "size": "M",
+      "depends_on": [
+        "B01"
+      ],
+      "skill": "yolo",
+      "difficulty": 2,
+      "output": "web/lib/rules.ts",
+      "done": "unit test ผ่านทุกค่าขอบใน TEST-DATA.md และตัวอย่างแปลงยอดเงินในโจทย์ เมื่อ BUG_MODE=0",
+      "detail": "อ่าน /workspace/ref/b/docs/DESIGN.md และ REQUIREMENTS.md ก่อน ยึด path ชื่อ service และ data-testid ตามเอกสารทุกตัว โจทย์เต็มอยู่ที่ /workspace/ref/05_Final_Homework/ (README.md และ problems/) ห้ามใส่ค่า key จริงในไฟล์ใด โค้ดตั้งต้นคือระบบ BloodCount ของผู้ส่งคนเดียวกันที่ /workspace/plans/bloodcount/app (อ่านอย่างเดียว) สร้าง web/lib/rules.ts web/lib/money.ts และ web/tests/*.test.ts ใช้จำนวนเต็มหน่วยเซนต์ อ่าน /workspace/ref/b/docs/TEST-DATA.md และสเปกโหมดบั๊กจาก /workspace/ref/b/docs/BUGS-SECRET.md ห้ามเขียนเนื้อหาของ BUGS-SECRET ลงคำตอบ board หรือ comment",
+      "timeout": 1800
+    },
+    {
+      "id": "B04",
+      "title": "ตัวเรียกโมเดล: ย่อภาพ แปลงคำตอบ และ conf_pct",
+      "size": "M",
+      "depends_on": [
+        "B02",
+        "B03"
+      ],
+      "skill": "review",
+      "difficulty": 3,
+      "output": "web/lib/ai-client.ts",
+      "done": "แปลง JSON ครบ 7 ช่อง · conf_pct คิดจาก logprob ของ token ในค่า gross เท่านั้น · JSON เสียนับเป็นไม่สำเร็จตาม G5",
+      "detail": "อ่าน /workspace/ref/b/docs/DESIGN.md และ REQUIREMENTS.md ก่อน ยึด path ชื่อ service และ data-testid ตามเอกสารทุกตัว โจทย์เต็มอยู่ที่ /workspace/ref/05_Final_Homework/ (README.md และ problems/) ห้ามใส่ค่า key จริงในไฟล์ใด โค้ดตั้งต้นคือระบบ BloodCount ของผู้ส่งคนเดียวกันที่ /workspace/plans/bloodcount/app (อ่านอย่างเดียว) สร้าง web/lib/ai-client.ts และ test รวมกรณี token คร่อมขอบค่า gross เป็น null และยอดที่มีช่องว่างคั่นหลักพัน ต่อกับ dispatcher เดิมโดยไม่เปลี่ยน G4 G5",
+      "timeout": 2400,
+      "worker": "yolo",
+      "max_rounds": 2
+    },
+    {
+      "id": "B05",
+      "title": "API และรายงานตามข้อมูลใบแจ้งหนี้",
+      "size": "S",
+      "depends_on": [
+        "B03"
+      ],
+      "skill": "yolo",
+      "difficulty": 2,
+      "output": "web/app/api/results/route.ts",
+      "done": "API คืนครบ 7 ช่อง · เกณฑ์สีแดง 80.0 · CSV 9 คอลัมน์",
+      "detail": "อ่าน /workspace/ref/b/docs/DESIGN.md และ REQUIREMENTS.md ก่อน ยึด path ชื่อ service และ data-testid ตามเอกสารทุกตัว โจทย์เต็มอยู่ที่ /workspace/ref/05_Final_Homework/ (README.md และ problems/) ห้ามใส่ค่า key จริงในไฟล์ใด โค้ดตั้งต้นคือระบบ BloodCount ของผู้ส่งคนเดียวกันที่ /workspace/plans/bloodcount/app (อ่านอย่างเดียว) ปรับ API และ web/lib/report.ts ให้ตรงกับ DESIGN ของข้อนี้ คงกติกา G1–G12 เดิม",
+      "timeout": 1800
+    },
+    {
+      "id": "B06",
+      "title": "หน้าเว็บ InvoiceFlow",
+      "size": "M",
+      "depends_on": [
+        "B05"
+      ],
+      "skill": "yolo",
+      "difficulty": 2,
+      "output": "web/app/results/page.tsx",
+      "done": "แสดง 7 ช่องและยอดเป็นดอลลาร์ · ช่องที่อ่านไม่ได้แสดงชัด · data-testid ครบตาม DESIGN 9.4",
+      "detail": "อ่าน /workspace/ref/b/docs/DESIGN.md และ REQUIREMENTS.md ก่อน ยึด path ชื่อ service และ data-testid ตามเอกสารทุกตัว โจทย์เต็มอยู่ที่ /workspace/ref/05_Final_Homework/ (README.md และ problems/) ห้ามใส่ค่า key จริงในไฟล์ใด โค้ดตั้งต้นคือระบบ BloodCount ของผู้ส่งคนเดียวกันที่ /workspace/plans/bloodcount/app (อ่านอย่างเดียว) ปรับทุกหน้าให้ใช้ชื่อและข้อมูลของใบแจ้งหนี้ มีภาพต้นฉบับเทียบกับข้อมูลที่อ่านได้",
+      "timeout": 1800
+    },
+    {
+      "id": "B07",
+      "title": "ตัดสินค่า LoRA: image_size rank และ epoch",
+      "size": "S",
+      "depends_on": [],
+      "skill": "debate",
+      "difficulty": 2,
+      "output": "ai/train/DECISION.md",
+      "done": "เลือกค่าชุดเดียว พร้อมเหตุผลเรื่องเวลา ≤ 60 นาที ความชัดของตัวเลข และ SLO ttft 3,000 ms",
+      "detail": "อ่าน /workspace/ref/b/docs/DESIGN.md และ REQUIREMENTS.md ก่อน ยึด path ชื่อ service และ data-testid ตามเอกสารทุกตัว โจทย์เต็มอยู่ที่ /workspace/ref/05_Final_Homework/ (README.md และ problems/) ห้ามใส่ค่า key จริงในไฟล์ใด โค้ดตั้งต้นคือระบบ BloodCount ของผู้ส่งคนเดียวกันที่ /workspace/plans/bloodcount/app (อ่านอย่างเดียว) เลือก image_size lora_rank epochs batch_size learning_rate สำหรับ Qwen/Qwen3-VL-2B-Instruct กับ 425 ใบ ภาพต้นฉบับ 2481×3508 บน 2× RTX 4090 อ้างอิง /workspace/ref/03_week03/02_VastAi_Application/lab2_vlm",
+      "timeout": 1800
+    },
+    {
+      "id": "B08",
+      "title": "สคริปต์ข้อมูล เทรน LoRA และวัด validation",
+      "size": "M",
+      "depends_on": [
+        "B07"
+      ],
+      "skill": "yolo",
+      "difficulty": 3,
+      "output": "ai/train/train.py",
+      "done": "ตรวจ syntax และ unit test ของ prepare ผ่าน · มีโหมด --smoke · split.json 425 และ 50 · ไม่แตะ split test",
+      "detail": "อ่าน /workspace/ref/b/docs/DESIGN.md และ REQUIREMENTS.md ก่อน ยึด path ชื่อ service และ data-testid ตามเอกสารทุกตัว โจทย์เต็มอยู่ที่ /workspace/ref/05_Final_Homework/ (README.md และ problems/) ห้ามใส่ค่า key จริงในไฟล์ใด โค้ดตั้งต้นคือระบบ BloodCount ของผู้ส่งคนเดียวกันที่ /workspace/plans/bloodcount/app (อ่านอย่างเดียว) สร้าง ai/train/prepare.py train.py validate.py prompt.md: SEED จาก nonce e0ucnl7yn7wj · loss เฉพาะส่วนคำตอบ · log ตาม schema · หยุดเองก่อน 55 นาที · adapter.tar.gz · ใช้ warmup_steps แทน warmup_ratio ตามข้อควรระวังในโจทย์กลาง",
+      "timeout": 1800
+    },
+    {
+      "id": "B09",
+      "title": "GPU serving: vLLM 2 replica และ NGINX",
+      "size": "M",
+      "depends_on": [],
+      "skill": "yolo",
+      "difficulty": 2,
+      "output": "ai/serve/cluster.sh",
+      "done": "bash -n และ nginx -t ผ่านทั้ง c1 c2 c3 · เรียกชื่อโมเดล baseline และ trained ได้จาก contract",
+      "detail": "อ่าน /workspace/ref/b/docs/DESIGN.md และ REQUIREMENTS.md ก่อน ยึด path ชื่อ service และ data-testid ตามเอกสารทุกตัว โจทย์เต็มอยู่ที่ /workspace/ref/05_Final_Homework/ (README.md และ problems/) ห้ามใส่ค่า key จริงในไฟล์ใด โค้ดตั้งต้นคือระบบ BloodCount ของผู้ส่งคนเดียวกันที่ /workspace/plans/bloodcount/app (อ่านอย่างเดียว) สร้าง ai/serve/cluster.sh nginx.conf nginx_c1.conf nginx_c2.conf พอร์ต 8001 และ 8002 proxy_buffering off อ้างอิง /workspace/ref/03_week03/02_VastAi_Application/lab7_llm_serving_lb ตรวจว่า process VLLM::EngineCore หมดจริงก่อนเปิดแบบถัดไป",
+      "timeout": 1800
+    },
+    {
+      "id": "B10",
+      "title": "สคริปต์วัดชุดลับและ validation",
+      "size": "S",
+      "depends_on": [
+        "B07",
+        "B09"
+      ],
+      "skill": "yolo",
+      "difficulty": 2,
+      "output": "ai/eval/run_eval.py",
+      "done": "ทดลองกับ mock แล้ว predictions ครบทุก id ตรง schema และ answer คำนวณซ้ำจาก raw ได้ตรง",
+      "detail": "อ่าน /workspace/ref/b/docs/DESIGN.md และ REQUIREMENTS.md ก่อน ยึด path ชื่อ service และ data-testid ตามเอกสารทุกตัว โจทย์เต็มอยู่ที่ /workspace/ref/05_Final_Homework/ (README.md และ problems/) ห้ามใส่ค่า key จริงในไฟล์ใด โค้ดตั้งต้นคือระบบ BloodCount ของผู้ส่งคนเดียวกันที่ /workspace/plans/bloodcount/app (อ่านอย่างเดียว) สร้าง ai/eval/run_eval.py และ metrics.py คิด acc_all ตามโจทย์ ส่งพร้อมกัน 4 คำขอ ตามลำดับ ORDER ห้ามส่งซ้ำ",
+      "timeout": 1800
+    },
+    {
+      "id": "B11",
+      "title": "loadgen แบบ streaming และ failover",
+      "size": "M",
+      "depends_on": [
+        "B09"
+      ],
+      "skill": "yolo",
+      "difficulty": 2,
+      "output": "ai/loadgen/loadgen.py",
+      "done": "ทดลองกับ server ปลอมแบบ SSE แล้ว summary.json ตรงกับที่คำนวณซ้ำ · นับ stream_broken ถูก",
+      "detail": "อ่าน /workspace/ref/b/docs/DESIGN.md และ REQUIREMENTS.md ก่อน ยึด path ชื่อ service และ data-testid ตามเอกสารทุกตัว โจทย์เต็มอยู่ที่ /workspace/ref/05_Final_Homework/ (README.md และ problems/) ห้ามใส่ค่า key จริงในไฟล์ใด โค้ดตั้งต้นคือระบบ BloodCount ของผู้ส่งคนเดียวกันที่ /workspace/plans/bloodcount/app (อ่านอย่างเดียว) สร้าง ai/loadgen/loadgen.py failover.py summarize.py t_first คือ chunk แรกที่มีข้อความ SLO ttft p95 ≤ 3000 ms speed p5 ≥ 15.0 error < 1%",
+      "timeout": 1800
+    },
+    {
+      "id": "B12",
+      "title": "ปรับ Live Training Dashboard",
+      "size": "S",
+      "depends_on": [
+        "B08"
+      ],
+      "skill": "yolo",
+      "difficulty": 1,
+      "output": "dashboard/server.py",
+      "done": "อ่าน log ของข้อนี้ แสดง loss และ acc_all · timelapse ทุก 20 วินาที",
+      "detail": "อ่าน /workspace/ref/b/docs/DESIGN.md และ REQUIREMENTS.md ก่อน ยึด path ชื่อ service และ data-testid ตามเอกสารทุกตัว โจทย์เต็มอยู่ที่ /workspace/ref/05_Final_Homework/ (README.md และ problems/) ห้ามใส่ค่า key จริงในไฟล์ใด โค้ดตั้งต้นคือระบบ BloodCount ของผู้ส่งคนเดียวกันที่ /workspace/plans/bloodcount/app (อ่านอย่างเดียว) คัดลอก dashboard/ จาก BloodCount แล้วปรับตัวชี้วัดและป้ายเครื่อง",
+      "timeout": 1800
+    },
+    {
+      "id": "B13",
+      "title": "รวมระบบและ smoke test",
+      "size": "M",
+      "depends_on": [
+        "B04",
+        "B06",
+        "B10",
+        "B11",
+        "B12"
+      ],
+      "skill": "yolo",
+      "difficulty": 3,
+      "output": "SMOKE.md",
+      "done": "docker compose up -d --build จากโฟลเดอร์ใหม่แล้ว health ตอบ 200 · V1–V16 ใน DESIGN 9.5 ผ่าน หรือบันทึกข้อที่ไม่ผ่านตามจริง",
+      "detail": "อ่าน /workspace/ref/b/docs/DESIGN.md และ REQUIREMENTS.md ก่อน ยึด path ชื่อ service และ data-testid ตามเอกสารทุกตัว โจทย์เต็มอยู่ที่ /workspace/ref/05_Final_Homework/ (README.md และ problems/) ห้ามใส่ค่า key จริงในไฟล์ใด โค้ดตั้งต้นคือระบบ BloodCount ของผู้ส่งคนเดียวกันที่ /workspace/plans/bloodcount/app (อ่านอย่างเดียว) รันระบบจริงด้วย docker ใน container นี้ หยุดระบบ BloodCount ก่อนเพราะใช้พอร์ต 3430 เหมือนกัน บันทึกผลจริงรายข้อ ห้ามเปิด BUG_MODE=1 และห้ามเขียนว่าผ่านถ้าไม่ได้รัน",
+      "timeout": 3000,
+      "exclusive": true
+    }
+  ]
+}

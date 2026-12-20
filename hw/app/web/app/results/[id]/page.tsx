@@ -1,0 +1,62 @@
+// /results/{id} — ภาพต้นฉบับเทียบกับผลของโมเดล สถานะเดิม และประวัติการแก้ (FR-12 · US-17 · US-28)
+import { notFound } from "next/navigation";
+import { guardPage, HttpError } from "../../../lib/auth";
+import { query } from "../../../lib/db";
+import { getItem } from "../../../lib/items";
+import { Nav } from "../../ui";
+
+export const dynamic = "force-dynamic";
+
+/** ยอดเป็นเซนต์ → $1234.56 (จำนวนเต็ม ไม่ใช้ float) */
+function money(c: number | null | undefined): string | null {
+  if (c === null || c === undefined) return null;
+  const a = Math.abs(c);
+  return (c < 0 ? "-" : "") + "$" + Math.floor(a / 100) + "." + String(a % 100).padStart(2, "0");
+}
+
+export default async function ItemPage({ params }: { params: Promise<{ id: string }> }) {
+  const user = await guardPage("staff", "reviewer");
+  let it;
+  try {
+    it = await getItem((await params).id, user);
+  } catch (e) {
+    if (e instanceof HttpError) notFound(); // รายการของหน่วยอื่น: ไม่บอกว่ามีอยู่
+    throw e;
+  }
+  if (!it) notFound();
+  const ov = (await query(
+    `SELECT o.from_status, o.to_status, o.reason, o.created_at, u.username
+       FROM overrides o JOIN users u ON u.id = o.user_id WHERE o.item_id = $1 ORDER BY o.id`, [it.id])).rows;
+  const status = it.state === "DONE" ? it.final_status : it.state;
+  const time = (d: Date) => new Date(d).toLocaleString("th-TH", { timeZone: "Asia/Bangkok", hour12: false });
+  return (
+    <>
+      <Nav user={user} />
+      <main className="page">
+        <p><a href="/results">กลับไปหน้าผล</a></p>
+        <h1>{it.filename}</h1>
+        <p>หน่วย {it.unit} · สถานะ <strong>{status}</strong> · สถานะเดิม {it.original_status ?? "-"} · ส่ง {it.attempts} ครั้ง · {time(it.created_at)}</p>
+        {it.answer && (
+          <table data-testid="item-answer"><tbody>
+            {([["เลขที่ใบแจ้งหนี้", it.answer.invoice_no], ["วันที่", it.answer.invoice_date], ["ผู้ขาย", it.answer.seller],
+               ["ลูกค้า", it.answer.client], ["ยอดก่อนภาษี (Net)", money(it.answer.net_c)], ["ภาษี (VAT)", money(it.answer.vat_c)],
+               ["ยอดรวม (Gross)", money(it.answer.gross_c)]] as [string, string | null][]).map(([k, v]) => (
+              <tr key={k}><th>{k}</th><td>{v ?? "อ่านไม่ได้"}</td></tr>
+            ))}
+            {"conf_pct" in (it.answer as object) && <tr><th>ความมั่นใจ (gross)</th><td data-testid="item-conf">{`${(it.answer as any).conf_pct}%`}</td></tr>}
+          </tbody></table>
+        )}
+        {/* eslint-disable-next-line @next/next/no-img-element */}
+        {it.file_path && <img src={`/api/items/${it.id}/image`} alt={`ภาพต้นฉบับ ${it.filename}`} style={{ maxWidth: "100%" }} />}
+        <h2>ประวัติการแก้ผล</h2>
+        {ov.length === 0 ? <p>ยังไม่มีการแก้</p> : (
+          <ul data-testid="override-history">
+            {ov.map((o, i) => <li key={i}>{time(o.created_at)} · {o.username} · {o.from_status} → {o.to_status} · {o.reason}</li>)}
+          </ul>
+        )}
+        <h2>ผลดิบของโมเดล</h2>
+        <details><summary>แสดง JSON</summary><pre style={{ overflowX: "auto" }}>{JSON.stringify(it.raw, null, 1)}</pre></details>
+      </main>
+    </>
+  );
+}

@@ -1,0 +1,16 @@
+V1   PASS (0.8s) health 200 · login 4 บัญชี 200 · รหัสผิด 401 · n10000_v700_g10700_m0 → OK · answer MOCK×4 net 100.00 vat 7.00 gross 107.00 · conf_pct 90% · NGINX ไม่มี key/key ผิด → 401/401
+V2   PASS (0.4s) n10000_v700_g10700_m0→OK · n10000_v700_g10701_m0→OK · n10000_v700_g10702_m0→ALERT · n10000_v700_g10699_m0→OK · n10000_v700_g10698_m0→ALERT
+V3   PASS (0.4s) n934579_v65420_g999999_m0→OK · n934579_v65421_g1000000_m0→WARN · n934579_v65422_g1000001_m0→WARN
+V4   PASS (0.4s) n10000_v700_g10700_m0→OK · n10000_v700_g10700_m1→WARN · n10000_v700_g10700_m2→ALERT · n10000_v700_g10700_m3→ALERT
+V5   PASS (0.4s) n0_v0_g0_m0→INVALID · n1_v0_g1_m0→OK · n2_v0_g2_m0→OK
+V6   PASS (0.4s) n934579_v65421_g1000000_m2→ALERT · n10000_v700_g0_m2→INVALID · n934579_v65421_g1000002_m0→ALERT · n10000_v700_g10702_m1→ALERT · scan→OK
+V7   PASS (3.7s) 0→400 · 1→201 · 2→201 · 29→201 · 30→201 · 31→400 · 5242879B→201 · 5242880B→201 · 5242881B→400 · 2 ดี + note.txt→400 ไม่เพิ่มแถว
+V8   PASS (0.8s) ด่วน 4→201 · 5→201 · 6→400 (ไม่เพิ่มแถว) · data-urgent true/false ถูก
+V9   PASS (2.1s) ลำดับตาม data-seq = UUUUNUUUUNUUNNNNNNNN · ด่วนล้วน 10 → seq 1–10
+V10  PASS (6.0s) fail2 → OK attempts 3 · poison → ERROR attempts 3 (ไม่มีครั้งที่ 4) · ok1/ok2 → OK · ส่ง poison ใหม่ได้รายการใหม่ 201 (กดซ้ำ 409)
+V11  PASS (1.8s) 180+19=199→201 · 199+1=200→201 · 200+1→429 Retry-After 60 · 200+8→429 Retry-After 60 · 200+9→429 Retry-After 120 · ด่วน 5→201 · telemetry-pending=200 · P=199 สองหน่วยส่งพร้อมกัน → [201, 429]
+V12  PASS (0.5s) staff1/admin1 → 403 · เหตุผล 9→400 · 9(มีช่องว่าง)→400 · 10→200 · 11→200 · data-status OK, data-original-status WARN · ประวัติ 2 ครั้งพร้อมผู้แก้
+V13  PASS (15.3s) 1/2/0→33.3 red · 1/15/0→6.3 red · 2/1/0→66.7 red · 107/27/0→79.9 red · 4/1/0→80.0 none · 109/27/0→80.1 none · 4/1/5→80.0 none · 0/0/1→NA none · แก้ WARN→OK: 50.0→100.0 · CSV 2 แถว หัวคอลัมน์และตัวเลขตรง report-row (U1 total 5, ok_rate 33.3)
+V14  PASS (0.5s) staff2 เห็นเฉพาะ U2 · ภาพ U1 → 403 · admin1 ส่งงาน 403 แก้ผล 403 · staff1 /telemetry→307 · admin1 /submit→307 · admin1 /results→307 · admin1 /report→307 · reviewer1 /submit→307 · staff1 /report→307 · reviewer1 /telemetry→307
+V15  PASS (1.5s) 30 รายการจบใน 1.4s · upstream-row 172.20.0.3:8101=15 (up), 172.20.0.4:8201=15 (up) · nginx_access.log มี ['172.20.0.3:8101', '172.20.0.4:8201']
+V16  PASS (22.2s) stop mock-ai-1 → รอ 10s → 20 รายการ OK ครบใน 1.1s (attempts ['1']) · telemetry 172.20.0.3:8101=20 up · ส่งทันทีหลัง stop (ไม่รอ) ก็ OK ครบ 20 · start mock-ai-1 แล้วกลับมาใช้ 2 upstream
