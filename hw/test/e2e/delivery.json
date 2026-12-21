@@ -1,0 +1,91 @@
+{
+ "summary": "ระบบ InvoiceFlow (แทร็ก B ข้อ 3) อ่านใบแจ้งหนี้ด้วย Qwen3-VL-2B + LoRA ที่เทรนเอง (เลขที่ วันที่ ผู้ขาย ผู้ซื้อ และยอดเงิน) แล้วให้สถานะตามกติกา R1–R4 ผ่านเว็บที่มีคิว Dispatcher และ NGINX หน้า vLLM 2 GPU\n\n- **โมเดล:** LoRA 3 epoch 25 นาทีบน RTX 4090 · validation `acc_all` **96.0** เทียบ Baseline **0.0** (Baseline ห่อคำตอบด้วย ```json จึงไม่ใช่ JSON ตามรูปแบบ · 2 ใบที่ \"ผิด\" เป็นเฉลยผิดรูปแบบใน Dataset ถ้าใช้เฉลยที่ถูกได้ 100.0 · `results/train/COMPARE.md`) · ชุดวัดผลลับ 26 ใบตรวจด้วยตาแล้วอ่าน 3 ช่องที่คิดคะแนนถูกทุกใบ\n- **Serving บน 2 × RTX 4090:** ความจุ c1 = 4 · c2 = 32 · c3 = **64** ผู้ใช้พร้อมกัน ที่ TTFT p95 1,883 ms (SLO ≤ 3,000) · speed p5 76.2 token/วินาที · Failover หยุด GPU 1 แล้ว error `[40,90)` = 0\n- **ทดสอบเว็บ:** Playwright 52 Test Case ผ่าน **52/52** พร้อม GIF ทุกข้อ · Test Plan ถูกตรวจไขว้โดย Codex และแก้ข้อรุนแรงสูงครบ · เมื่อเปิด `BUG_MODE=1` ชุดทดสอบจับบั๊กที่ฝังได้ **3/3**\n- **ค่าใช้จ่าย:** $1.008 (บิล Vast.ai) · ลบเครื่องแล้ว",
+ "decision": "ส่งมอบได้",
+ "decision_note": "ผ่าน Exit Criteria ครบ 5 ข้อ และผ่าน NFR ที่วัดได้ทุกข้อ · ข้อที่ยังรอคือคุณภาพบนชุดวัดผลลับ (NFR-03 · NFR-04) ซึ่งผู้สอนเป็นผู้คำนวณจากเฉลยลับ",
+ "serving": "| แบบ | ค่าที่ตั้ง | ความจุ (N) | TTFT p95 ที่ความจุ | token/วินาที ที่ความจุ |\n|---|---|---:|---:|---:|\n| c1 | GPU 0 · 1 replica · `--max-num-seqs 1` | 4 | 2,585 ms | 154.8 |\n| c2 | GPU 0 · 1 replica · `--max-num-seqs 16` | 32 | 1,838 ms | 1,210.6 |\n| c3 | 2 GPU · 2 replica × `--max-num-seqs 16` · NGINX `least_conn` | 64 | 1,883 ms | 2,499.4 |\n\nอัตราส่วนความจุ c2 ÷ c1 = 8.00× · c3 ÷ c2 = 2.00× · คอขวดคือจำนวน slot ของ batch (16 ต่อ GPU) เกินนั้นคำขอรอคิวจน TTFT เกิน SLO · Failover 32 ผู้ใช้ หยุด replica GPU 1 ที่วินาทีที่ 30: error `[0,30)` 0 · `[30,40)` 18 (stream ที่ขาดตอน kill) · `[40,90)` **0**",
+ "open": [
+  "คุณภาพบนชุดวัดผลลับ (NFR-03 ≥ 80.0 · NFR-04 ≥ +5.0) ยังไม่ทราบ เพราะเฉลยอยู่กับผู้สอน · ตรวจด้วยตาแล้วอ่านถูกทุกใบ จึงระบุใบที่ผิดตาม M4b ไม่ได้",
+  "เฉลยของ Dataset ผิดรูปแบบ 2 แถวใน validation และราว 9–14 แถวใน train ทำให้เป้าหมายเทรนบางใบเป็น `null` (`COMPARE.md`)",
+  "`gpu-failover.gif` อัดหลังช่วงวินาทีที่ 25–45 (อธิบายใน `SERVING.md`) · `restart_utc = null`",
+  "ไฟล์ข้อความที่ตั้งนามสกุล `.jpg` ผ่าน G2 (ความเสี่ยงต่ำ · `TEST-REPORT.md` หัวข้อ 4)"
+ ],
+ "exit": [
+  [
+   "X1 Test Case ขั้นต่ำของโจทย์ 100%",
+   "16/16 ✅"
+  ],
+  [
+   "X2 ทั้งหมด ≥ 95%",
+   "52/52 = 100.0% ✅"
+  ],
+  [
+   "X3 เว็บผิดความสำคัญสูง = 0",
+   "0 ✅"
+  ],
+  [
+   "X4 GIF ≤ 3 MB ครบ",
+   "52/52 ✅"
+  ],
+  [
+   "X5 BUG_MODE=1 ไม่ผ่าน ≥ 3 กติกา",
+   "3 กติกา · จับได้ 3/3 ✅"
+  ]
+ ],
+ "nfr": {
+  "NFR-01": [
+   "c3 ที่ความจุ 64: TTFT p95 1,883 ms (≤ 3,000) · speed p5 76.2 (≥ 15)",
+   true,
+   "`results/serving/summary.json`"
+  ],
+  "NFR-02": [
+   "error 0% ทุกขั้นของ c1 c2 c3",
+   true,
+   "`summary.json`"
+  ],
+  "NFR-03": [
+   "รอผู้สอนคำนวณจากเฉลยลับ (validation 96.0)",
+   null,
+   "`results/quality/predictions.jsonl` 26/26 บรรทัด"
+  ],
+  "NFR-04": [
+   "รอผู้สอน (validation +96.0)",
+   null,
+   "`predictions.jsonl` · `baseline_predictions.jsonl`"
+  ],
+  "NFR-05": [
+   "error `[40,90)` = 0",
+   true,
+   "`failover_timeline.json` · `summary.json`"
+  ],
+  "NFR-06": [
+   "5 รายการก่อน/หลัง restart web = 5/5 แล้วได้ OK ครบ",
+   true,
+   "`app/SMOKE.md`"
+  ],
+  "NFR-07": [
+   "NGINX key ผิด 401 (`TC-SEC-1`) · สแกน repository ไม่พบ key/token/.env",
+   true,
+   "`TEST-REPORT.md` · การสแกนก่อน push"
+  ],
+  "NFR-08": [
+   "ชุดลับประมวลผลบน instance 67034046 ช่วง `eval` ของ heartbeat",
+   true,
+   "`evidence-live` heartbeat"
+  ],
+  "NFR-09": [
+   "30 รายการครบใน 2.2 วินาที (`TC-G1-2`)",
+   true,
+   "`TEST-REPORT.md`"
+  ],
+  "NFR-10": [
+   "health 200 ที่ 5.9 วินาทีหลัง `up -d --build` (มี cache) · build ไม่ใช้ cache 65 วินาที",
+   true,
+   "`app/SMOKE.md` หัวข้อ 2"
+  ],
+  "NFR-11": [
+   "300 แถวในหน้าเดียว (`TC-RES-1`)",
+   true,
+   "`TEST-REPORT.md`"
+  ]
+ }
+}
