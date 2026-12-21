@@ -139,13 +139,15 @@ test("รูปแบบ mock (B02): ยอดเป็น *_c และส่�
   assert.equal(a2.conf_pct, 90);
 });
 
-test("รั้ว ```json และช่องว่างหัวท้าย แปลงได้ · ตำแหน่ง token ยังตรง", () => {
-  const c = '\n```json\n{"gross": "$ 1,50"}\n```\n';
+test("JSON เข้มงวด: ช่องว่างหัวท้ายแปลงได้ · ตำแหน่ง token ยังตรง · รั้ว ```json ไม่ใช่ JSON (ตัดสินใจในระยะ C)", () => {
+  const c = '\n {"gross": "$ 1,50"}\n';
   const q = c.indexOf('"$ 1,50"');
   const toks = tokenize(c, [q + 1, q + 7], (_t, i) => [LN(0.2), LN(0.95), LN(0.2)][i]);
   const { answer } = parseCompletion(completion(c, toks));
   assert.equal(answer.gross_c, 150);
   assert.equal(answer.conf_pct, 95);
+  const fenced = '```json\n{"gross": "$ 1,50"}\n```';
+  assert.throws(() => parseCompletion(completion(fenced, null)), /not JSON|not an object/);
 });
 
 test("JSON เสีย หรือไม่ใช่ object → โยน Error (นับเป็นไม่สำเร็จตาม G5)", () => {

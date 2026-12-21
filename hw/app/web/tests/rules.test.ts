@@ -59,3 +59,12 @@ test("normalizeAnswer ตามตัวอย่าง DESIGN", () => {
   assert.equal(decide(a, limits("0")), "WARN");
   assert.equal(cleanText("  "), null);
 });
+
+// G9 · วันของรายการตาม Asia/Bangkok (เพิ่มในระยะ D: TC-G9-5)
+import { bangkokDay, bangkokDayRange } from "../lib/report.ts";
+test("G9 ขอบวัน Asia/Bangkok", () => {
+  assert.equal(bangkokDay("2026-12-20T16:59:59Z"), "2026-12-20");
+  assert.equal(bangkokDay("2026-12-20T17:00:00Z"), "2026-12-21");
+  const r = bangkokDayRange("2026-12-21");
+  assert.equal(r.start.toISOString(), "2026-12-20T17:00:00.000Z");
+});

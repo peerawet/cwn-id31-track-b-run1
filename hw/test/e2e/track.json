@@ -1,0 +1,353 @@
+{
+ "tag": "hw-31b-e0ucnl",
+ "rules": {
+  "ok": "n10000_v700_g10700_m0.jpg",
+  "warn": "n10000_v700_g10700_m1.jpg",
+  "alert": "n10000_v700_g10700_m2.jpg",
+  "invalid": "n0_v0_g0_m0.jpg"
+ },
+ "rawMarker": [
+  "invoice_no"
+ ],
+ "nginx": {
+  "path": "/v1/chat/completions",
+  "bodyKind": "json",
+  "headers": {
+   "Content-Type": "application/json",
+   "X-Item-Name": "n10000_v700_g10700_m0.jpg",
+   "X-Attempt": "1"
+  },
+  "body": {
+   "model": "trained",
+   "temperature": 0,
+   "max_tokens": 256,
+   "logprobs": true,
+   "top_logprobs": 1,
+   "stream": false,
+   "messages": [
+    {
+     "role": "system",
+     "content": "test"
+    },
+    {
+     "role": "user",
+     "content": [
+      {
+       "type": "image_url",
+       "image_url": {
+        "url": "data:image/jpeg;base64,/9j/4AAQ"
+       }
+      }
+     ]
+    }
+   ]
+  }
+ },
+ "ruleCases": [
+  {
+   "id": "TC-R1-1",
+   "rule": "R1 (D=0)",
+   "file": "n10000_v700_g10700_m0.jpg",
+   "expect": "OK"
+  },
+  {
+   "id": "TC-R1-2",
+   "rule": "R1 (D=1 ด้านเกิน)",
+   "file": "n10000_v700_g10701_m0.jpg",
+   "expect": "OK"
+  },
+  {
+   "id": "TC-R1-3",
+   "rule": "R1 (D=2)",
+   "file": "n10000_v700_g10702_m0.jpg",
+   "expect": "ALERT"
+  },
+  {
+   "id": "TC-R1-4",
+   "rule": "R1 (D=2 ด้านขาด)",
+   "file": "n10000_v700_g10698_m0.jpg",
+   "expect": "ALERT"
+  },
+  {
+   "id": "TC-R2-1",
+   "rule": "R2 (gross 999,999)",
+   "file": "n934579_v65420_g999999_m0.jpg",
+   "expect": "OK"
+  },
+  {
+   "id": "TC-R2-2",
+   "rule": "R2 (gross 1,000,000)",
+   "file": "n934579_v65421_g1000000_m0.jpg",
+   "expect": "WARN"
+  },
+  {
+   "id": "TC-R2-3",
+   "rule": "R2 (gross 1,000,001)",
+   "file": "n934579_v65422_g1000001_m0.jpg",
+   "expect": "WARN"
+  },
+  {
+   "id": "TC-R3-1",
+   "rule": "R3 (M=0)",
+   "file": "n10000_v700_g10700_m0.jpg",
+   "expect": "OK"
+  },
+  {
+   "id": "TC-R3-2",
+   "rule": "R3 (M=1)",
+   "file": "n10000_v700_g10700_m1.jpg",
+   "expect": "WARN"
+  },
+  {
+   "id": "TC-R3-3",
+   "rule": "R3 (M=2)",
+   "file": "n10000_v700_g10700_m2.jpg",
+   "expect": "ALERT"
+  },
+  {
+   "id": "TC-R4-1",
+   "rule": "R4 (gross null)",
+   "file": "n0_v0_g0_m0.jpg",
+   "expect": "INVALID"
+  },
+  {
+   "id": "TC-R4-2",
+   "rule": "R4 (gross 1)",
+   "file": "n1_v0_g1_m0.jpg",
+   "expect": "OK"
+  },
+  {
+   "id": "TC-R4-3",
+   "rule": "R4 (gross 2)",
+   "file": "n2_v0_g2_m0.jpg",
+   "expect": "OK"
+  },
+  {
+   "id": "TC-PRI-1",
+   "rule": "G7 (R2+R3)",
+   "file": "n934579_v65421_g1000000_m2.jpg",
+   "expect": "ALERT"
+  },
+  {
+   "id": "TC-PRI-2",
+   "rule": "G7 (R4+R3)",
+   "file": "n10000_v700_g0_m2.jpg",
+   "expect": "INVALID"
+  },
+  {
+   "id": "TC-MOCK-1",
+   "rule": "mock default",
+   "file": "scan.jpg",
+   "expect": "OK"
+  }
+ ],
+ "plan": {
+  "name": "InvoiceFlow",
+  "mock_pattern": "n<net_c>_v<vat_c>_g<gross_c>_m<M>",
+  "trace": {
+   "FR-01": [
+    "TC-AUTH-1",
+    "TC-AUTH-2"
+   ],
+   "FR-02": [
+    "TC-G1-2",
+    "TC-G1-4"
+   ],
+   "FR-03": [
+    "TC-G1-1",
+    "TC-G1-3",
+    "TC-G2-1",
+    "TC-G2-2",
+    "TC-G2-3"
+   ],
+   "FR-04": [
+    "TC-G3-1"
+   ],
+   "FR-05": [
+    "TC-G4-1"
+   ],
+   "FR-06": [
+    "TC-G6-1",
+    "TC-G6-2",
+    "TC-G6-3"
+   ],
+   "FR-07": [
+    "TC-RES-1",
+    "TC-G12-1"
+   ],
+   "FR-08": [
+    "TC-G5-1"
+   ],
+   "FR-09": [
+    "TC-G5-2"
+   ],
+   "FR-10": [
+    "TC-R1-1",
+    "TC-R1-2",
+    "TC-R1-3",
+    "TC-R1-4",
+    "TC-R2-1",
+    "TC-R2-2",
+    "TC-R2-3",
+    "TC-R3-1",
+    "TC-R3-2",
+    "TC-R3-3",
+    "TC-R4-1",
+    "TC-R4-2",
+    "TC-R4-3",
+    "TC-PRI-1",
+    "TC-PRI-2"
+   ],
+   "FR-11": [
+    "TC-G8-1",
+    "TC-G8-2"
+   ],
+   "FR-12": [
+    "TC-HIST-1",
+    "TC-G8-1"
+   ],
+   "FR-13": [
+    "TC-G9-1",
+    "TC-G10-1",
+    "TC-G9-2",
+    "TC-G9-3",
+    "TC-G9-4",
+    "TC-G10-2",
+    "TC-G9-5"
+   ],
+   "FR-14": [
+    "TC-G11-1",
+    "TC-G11-2"
+   ],
+   "FR-15": [
+    "TC-TEL-1",
+    "TC-G6-1",
+    "TC-FO-1"
+   ],
+   "FR-16": [
+    "TC-SEC-1"
+   ],
+   "FR-17": [
+    "TC-TEL-1",
+    "TC-FO-1"
+   ],
+   "FR-18": [
+    "TC-STAMP-1"
+   ],
+   "FR-19": [
+    "TC-API-1",
+    "TC-G4-1"
+   ],
+   "FR-20": [
+    "TC-MOCK-1",
+    "TC-G5-1",
+    "TC-G5-2"
+   ],
+   "FR-21": [
+    "TC-API-1"
+   ],
+   "BR-G1": [
+    "TC-G1-1",
+    "TC-G1-2",
+    "TC-G1-3",
+    "TC-G1-4"
+   ],
+   "BR-G2": [
+    "TC-G2-1",
+    "TC-G2-2",
+    "TC-G2-3"
+   ],
+   "BR-G3": [
+    "TC-G3-1"
+   ],
+   "BR-G4": [
+    "TC-G4-1"
+   ],
+   "BR-G5": [
+    "TC-G5-1",
+    "TC-G5-2"
+   ],
+   "BR-G6": [
+    "TC-G6-1",
+    "TC-G6-2",
+    "TC-G6-3"
+   ],
+   "BR-G7": [
+    "TC-PRI-1",
+    "TC-PRI-2"
+   ],
+   "BR-G8": [
+    "TC-G8-1",
+    "TC-G8-2"
+   ],
+   "BR-G9": [
+    "TC-G9-1",
+    "TC-G9-2",
+    "TC-G9-3",
+    "TC-G9-4",
+    "TC-G9-5"
+   ],
+   "BR-G10": [
+    "TC-G9-1",
+    "TC-G10-1",
+    "TC-G9-3",
+    "TC-G9-4",
+    "TC-G10-2"
+   ],
+   "BR-G11": [
+    "TC-G11-1",
+    "TC-G11-2"
+   ],
+   "BR-G12": [
+    "TC-G12-1",
+    "TC-G12-2",
+    "TC-AUTH-1"
+   ],
+   "BR-R1": [
+    "TC-R1-1",
+    "TC-R1-2",
+    "TC-R1-3",
+    "TC-R1-4"
+   ],
+   "BR-R2": [
+    "TC-R2-1",
+    "TC-R2-2",
+    "TC-R2-3"
+   ],
+   "BR-R3": [
+    "TC-R3-1",
+    "TC-R3-2",
+    "TC-R3-3"
+   ],
+   "BR-R4": [
+    "TC-R4-1",
+    "TC-R4-2",
+    "TC-R4-3"
+   ]
+  }
+ },
+ "report": {
+  "thr": "80.0",
+  "g91": [
+   8,
+   2,
+   5,
+   "80.0",
+   "none"
+  ],
+  "g101": [
+   107,
+   27,
+   0,
+   "79.9",
+   "red"
+  ],
+  "g102": [
+   109,
+   27,
+   0,
+   "80.1",
+   "none"
+  ]
+ }
+}
