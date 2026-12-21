@@ -1,0 +1,10 @@
+{
+  "tag": "hw-31b-e0ucnl",
+  "t0_utc": "2026-12-21T00:53:46.547Z",
+  "stop_utc": "2026-12-21T00:54:16.547Z",
+  "restart_utc": null,
+  "stopped_upstreams": [
+    "127.0.0.1:8002"
+  ],
+  "n_users": 32
+}

@@ -1,0 +1,13 @@
+{
+ "tag": "hw-31b-e0ucnl",
+ "base_model": "Qwen/Qwen3-VL-2B-Instruct",
+ "train_seconds": 1501.3,
+ "best_epoch": 3,
+ "files": [
+  {
+   "name": "adapter.tar.gz",
+   "sha256": "40cd7cf42bc9ac0d6c63db4d736e4a21558e2d92118b564348561985f2b1d50f",
+   "bytes": 64497109
+  }
+ ]
+}

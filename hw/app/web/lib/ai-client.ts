@@ -214,17 +214,12 @@ export function confPctFrom(tokens: TokenLogprob[]): number {
 
 // ───────────────────────── แปลงคำตอบ ─────────────────────────
 
-/** ตัดช่องว่างหัวท้าย และรั้ว ```json … ``` 1 ชั้น · คืนตำแหน่งเริ่มของ JSON ใน content */
+/** ตัดช่องว่างหัวท้ายอย่างเดียว · คืนตำแหน่งเริ่มของ JSON ใน content
+ *  เข้มงวดตามโจทย์ข้อ 3 §4: prompt สั่งให้ตอบ JSON 1 ก้อนเท่านั้น คำตอบที่ห่อด้วย ```json = แปลงไม่ได้ (ตรงกับ ai/eval/run_eval.py) */
 function jsonRegion(content: string): { start: number; end: number } {
-  let start = skipWs(content, 0);
+  const start = skipWs(content, 0);
   let end = content.length;
   while (end > start && WS.has(content[end - 1])) end--;
-  const fence = /^```[a-zA-Z]*[ \t]*\r?\n/.exec(content.slice(start, end));
-  if (fence && content.slice(start, end).endsWith("```")) {
-    start = skipWs(content, start + fence[0].length);
-    end -= 3;
-    while (end > start && WS.has(content[end - 1])) end--;
-  }
   return { start, end };
 }
 

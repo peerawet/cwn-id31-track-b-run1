@@ -100,8 +100,9 @@ def gross_logprobs(text, tokens):
     s, e, val = sp
     pos, out = 0, []
     cat = "".join(t.get("token", "") for t in tokens)
-    if cat == text or cat.strip() == text.strip():
-        off = 0 if cat == text else text.find(cat.strip())
+    o = cat.find(text)                       # vLLM appends special tokens such as <|im_end|> after the text
+    if o >= 0 or cat.strip() == text.strip():
+        off = -o if o >= 0 else text.find(cat.strip())
         for t in tokens:
             tk = t.get("token", "")
             a, b = pos + off, pos + off + len(tk)
@@ -134,8 +135,9 @@ def answer_from_raw(raw):
     text = raw.get("text") if isinstance(raw, dict) else None
     if not isinstance(text, str):
         return None
+    body = text.strip()     # strict: the prompt asks for one JSON object only; ```json fences = not JSON (problem 3 §4)
     try:
-        obj = json.loads(text)
+        obj = json.loads(body)
     except ValueError:
         return None
     a = normalize_raw(obj)

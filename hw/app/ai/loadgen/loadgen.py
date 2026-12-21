@@ -232,8 +232,14 @@ def summarize(raw_path, out_path):
         f = {"n_users": max(r["n"] for r in fo)}
         for k in b:
             f["errors_" + k] = f["stream_broken_" + k] = 0
+        stop = None                               # requests started before the stop but still open then -> [30, 40)
+        tl = os.path.join(os.path.dirname(out_path) or ".", "failover_timeline.json")
+        if os.path.exists(tl) and json.load(open(tl)).get("stop_utc"):
+            stop = parse_iso(json.load(open(tl))["stop_utc"])
         for r in fo:
             rel = parse_iso(r["t_start"]) - t0
+            if stop is not None and rel < 30 and (r.get("t_end") is None or parse_iso(r["t_end"]) >= stop):
+                rel = 30.0
             for k, (lo, hi) in b.items():
                 if lo <= rel < hi:
                     f["errors_" + k] += bool(r["error"])
